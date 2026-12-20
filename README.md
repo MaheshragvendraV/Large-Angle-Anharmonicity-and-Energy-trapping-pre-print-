@@ -5,6 +5,8 @@ Poster presented at **NUPC 2026, IISER Tirupati** (9–11 Dec 2026).
 📄 **Poster (A0 PDF):** [`poster/Pendulum_Poster_NUPC_A0.pdf`](poster/Pendulum_Poster_NUPC_A0.pdf)
 💻 **Simulation code:** [pendulum-anharmonicity_updated](https://github.com/MaheshragvendraV/pendulum-anharmonicity_updated)
 
+> A preprint that extends this work is in progress.
+
 ## In short
 
 This poster explores what happens to pendulums when the swings get large and the simple textbook formula breaks down. Using computer simulations, I show how a single pendulum slows down at large angles, and how two coupled pendulums switch from sharing energy back and forth to trapping it in one pendulum above about 76°. It's a simple everyday system that shows a key idea of nonlinear physics: energy localization.
