@@ -1,0 +1,5 @@
+theta_c = 75.883683 deg (kappa = 0.05 w0^2)
+below: time to full transfer: t = 35.35 - 6.009 ln|d| s, max residual 0.55 s
+above: time of closest approach: t = 17.53 - 3.030 ln|d| s, max residual 0.37 s
+slope ratio = 1.983; lambda = 1/slope_below = 0.1664 s^-1 = 1.063 kappa/w0 = 1.089 dw
+max share above threshold: 39.8% at 1 deg, 49.5% at 0.002 deg

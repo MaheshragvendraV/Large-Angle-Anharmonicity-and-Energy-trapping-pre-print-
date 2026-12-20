@@ -1,0 +1,19 @@
+k=0.05 th0=  80.0 L0=2.20 Nr/Nc=0.868 crit=0.852 dev=+1.9% theta_eq=70.2 t_r=1328s
+k=0.05 th0=  85.0 L0=2.45 Nr/Nc=0.787 crit=0.768 dev=+2.6% theta_eq=66.6 t_r=2357s
+k=0.05 th0=  90.0 L0=2.70 Nr/Nc=0.735 crit=0.716 dev=+2.7% theta_eq=64.2 t_r=3203s
+k=0.05 th0= 100.0 L0=3.23 Nr/Nc=0.668 crit=0.653 dev=+2.2% theta_eq=61.0 t_r=4578s
+k=0.05 th0= 110.0 L0=3.76 Nr/Nc=0.620 crit=0.618 dev=+0.4% theta_eq=58.6 t_r=5725s
+k=0.05 th0= 120.0 L0=4.29 Nr/Nc=0.605 crit=0.595 dev=+1.7% theta_eq=57.8 t_r=6521s
+k=0.02 th0=  51.3 L0=2.40 Nr/Nc=0.775 crit=0.780 dev=-0.6% theta_eq=40.9 t_r=2245s
+k=0.02 th0=  58.3 L0=3.06 Nr/Nc=0.672 crit=0.669 dev=+0.5% theta_eq=38.0 t_r=4174s
+k=0.02 th0=  70.0 L0=4.31 Nr/Nc=0.585 crit=0.594 dev=-1.5% theta_eq=35.4 t_r=6572s
+k=0.02 th0=  83.9 L0=5.97 Nr/Nc=0.539 crit=0.557 dev=-3.2% theta_eq=34.0 t_r=8616s
+
+ensemble kappa=0.05, 16 starts 89-91 deg: gamma eps mean(Nr/Nc-crit) std  std/(eps ln(1/eps))
+  2e-04 0.0013 +0.0145 0.00448 0.516  (released 16/16)
+  5e-04 0.0033 +0.0083 0.00791 0.423  (released 16/16)
+  1e-03 0.0065 -0.0034 0.01449 0.440  (released 16/16)
+  2e-03 0.0131 -0.0240 0.02904 0.512  (released 16/16)
+  5e-03 0.0327 -0.0831 0.04910 0.439  (released 16/16)
+  1e-02 0.0654 -0.1214 0.12919 0.724  (released 16/16)
+  2e-02 0.1308 -0.0934 0.01300 0.049  (released 16/16)
