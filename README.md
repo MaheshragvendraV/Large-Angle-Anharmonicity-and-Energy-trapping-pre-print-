@@ -2,8 +2,8 @@
 
 Poster presented at **NUPC 2026, IISER Tirupati** (9–11 Dec 2026).
 
-📄 **Poster (A0 PDF):** [`poster/Pendulum_Poster_NUPC_A0.pdf`](poster/Pendulum_Poster_NUPC_A0.pdf)
-💻 **Simulation code:** [pendulum-anharmonicity_updated](https://github.com/MaheshragvendraV/pendulum-anharmonicity_updated)
+ **Poster (A0 PDF):** [`poster/Pendulum_Poster_NUPC_A0.pdf`](poster/Pendulum_Poster_NUPC_A0.pdf)
+ **Simulation code:** [pendulum-anharmonicity_updated](https://github.com/MaheshragvendraV/pendulum-anharmonicity_updated)
 
 > A preprint that extends this work is in progress: **Energy self-trapping in two coupled pendulums: threshold, critical slowing, and hysteretic release under weak damping** (draft v5, Dec 2026). PDF: [`preprint/Energy_self-trapping_preprint_v5.pdf`](preprint/Energy_self-trapping_preprint_v5.pdf). All its results are in the [Preprint results](#preprint-results) section below.
 
