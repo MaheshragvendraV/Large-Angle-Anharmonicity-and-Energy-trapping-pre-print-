@@ -1,0 +1,20 @@
+A. Sensitivity of the half-transfer time T50 to start-angle changes of j x 1e-9 deg (j = -4..4)
+   kappa   delta(deg)   T50 values (s)                                        spread (s)
+   0.05      3e-06       56.0    56.0    56.0    56.0    56.0    56.0    56.0    56.0    56.0           0
+   0.05      3e-05       49.2    49.2    49.2    49.2    49.2    49.2    49.2    49.2    49.2     0.00502
+   0.05      1e-03       38.6    38.6    38.6    38.6    38.6    38.6    38.6    38.6    38.6           0
+   0.10      3e-06        nan   360.8   259.1   258.5   260.4   691.8   457.1   507.3   835.1         577  (some > 3000 s)
+   0.10      3e-05     2951.3   352.5  1605.1   549.4  1671.6   261.9   217.7   214.4   358.0    2.74e+03
+   0.10      1e-03       19.0    19.0    19.0    19.0    19.0    19.0    19.0    19.0    19.0           0
+
+B. Finite-time Lyapunov exponent (separation renormalised to 1e-9 every 2 s), units 1/s
+   k=0.10, theta_c - 3e-6 (irregular zone)      : t=100 s 0.1021 | 500 s 0.0519 | 1000 s 0.0506 | 2000 s 0.0393
+   k=0.10, theta_c - 1e-3 (regular swap times)  : t=100 s 0.0881 | 500 s 0.0261 | 1000 s 0.0094 | 2000 s 0.0093
+   k=0.10, 100 deg (normal exchange)            : t=100 s 0.0431 | 500 s 0.0116 | 1000 s 0.0065 | 2000 s 0.0036
+   k=0.10, 135 deg (deeply trapped)             : t=100 s 0.0479 | 500 s 0.0135 | 1000 s 0.0075 | 2000 s 0.0039
+   k=0.05, theta_c - 3e-6                       : t=100 s 0.1539 | 500 s 0.0376 | 1000 s 0.0413 | 2000 s 0.0376
+   (for scale: slow exchange rate kappa/w0 = 0.313 1/s at k = 0.10)
+
+C. 'Transfers >= 50 % within 8 linear swap times?' for 201 starts in theta_c +- 2e-4 deg
+   k = 0.05: answer flips 1 times; transfers for 100 of 201 starts (0 of them ABOVE the quoted theta_c)
+   k = 0.10: answer flips 9 times; transfers for 61 of 201 starts (0 of them ABOVE the quoted theta_c)

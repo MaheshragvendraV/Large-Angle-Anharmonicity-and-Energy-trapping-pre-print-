@@ -1,0 +1,13 @@
+[PASS] T1 energy conservation (gamma=0, h=T0/400, 300 s, starts 90/75/120 deg): max relative drift = 8.5e-09, 9.4e-09, 7.7e-09
+[PASS] T1b energy drift at h=T0/800 (90 deg, 300 s): 2.7e-10 (ratio 31.3, expected ~16)
+[PASS] T2a normal-mode frequencies at 0.5 deg: in-phase 3.132077 vs 3.132092 s^-1 (rel 4.8e-06); anti-phase 3.284952 vs 3.284966 s^-1 (rel 4.3e-06) [expected anharmonic shift ~ (0.5 deg)^2/16 = 4.8e-06]
+[PASS] T2b beat at 0.5 deg vs linear analytic solution (60 s): max |theta - linear| / amplitude = 6.4e-04
+[PASS] T2c swap time vs linear theory pi/(w2-w1): 0.5 deg: 20.562 s, 5 deg: 20.567 s, theory 20.550 s (dossier: 20.57 s vs 20.55 s; difference is the h-grid and the fast 2*w0 ripple on s2, not an error)
+[PASS] T2d single-pendulum period vs exact elliptic integral (h = T0/2000): 10 deg: 8.1e-13, 90 deg: 3.8e-13, 150 deg: 4.8e-13, 170 deg: 6.0e-13
+[PASS] T3a RK4 convergence order (state at t = 10 s, 90 deg start): |y(h)-y(h/2)| for h=T0/100..T0/1600: 4.6e-06, 3.0e-07, 2.2e-08, 1.4e-09, 9.2e-11; ratios per halving 15.3, 14.0, 15.1, 15.5 -> order 3.96
+       (info) same at t = 50 s: ratios 34.3, 20.9, 10.1, 13.5 -> the long strongly nonlinear run approaches 16 only slowly (pre-asymptotic), errors themselves are < 1e-8 at h <= T0/400
+[PASS] T3b halve the step (T0/400 -> T0/800): derived numbers change < 0.1 %: max s2 at 80 deg: 0.30106 -> 0.30106 (4.1e-09); max s2 at 90 deg: 0.175241 -> 0.175241 (1.6e-06); T_swap at 75 deg: 35.9838 -> 35.9813 (7.0e-05); theta_c: 75.8837 -> 75.8837 (0.0e+00)
+[PASS] T4 RK4 (h=T0/400) vs solve_ivp DOP853 (tol 1e-12) over 164 s: largest angle difference 1.9e-07 rad (details below)
+       75.0 deg: max angle difference 1.9e-07 rad; max s2 RK4 0.999110 vs DOP853 0.999113
+       90.0 deg: max angle difference 1.6e-07 rad; max s2 RK4 0.175241 vs DOP853 0.175241
+[PASS] T5 symmetry: swap labels (and theta -> -theta) gives the mirrored motion: label swap max difference 0.0e+00 rad, sign flip 0.0e+00 rad

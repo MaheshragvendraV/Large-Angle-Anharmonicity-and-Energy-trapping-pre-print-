@@ -1,0 +1,43 @@
+Closed-form areas vs grid counting (adiabatic_theory.py, 1500 x 1500 cells):
+  lobe  Lambda = 1.10: closed form 0.07519   grid 0.07527
+  lobe  Lambda = 1.30: closed form 0.31907   grid 0.31912
+  lobe  Lambda = 1.45: closed form 0.51295   grid 0.51287
+  lobe  Lambda = 1.70: closed form 0.81818   grid 0.81818
+  lobe  Lambda = 2.00: closed form 1.14159   grid 1.14158
+  orbit Lambda0 = 2.100: closed form 0.94366   grid 0.94366
+  orbit Lambda0 = 2.645: closed form 0.51443   grid 0.51446
+  orbit Lambda0 = 3.500: closed form 0.27478   grid 0.27477
+  orbit Lambda0 = 5.290: closed form 0.11547   grid 0.11545
+SymPy checks:
+  S(1+eps) = 8*epsilon**(3/2)/3 - 16*epsilon**(5/2)/5 + 24*epsilon**(7/2)/7 + O(epsilon**4)
+  2(alpha - sin alpha) - S at Lambda = 1.37: 2.22e-16
+  dS/dLambda at Lambda = 2: 1
+  z-integral at Lambda = 1.45: 0.512951984720  closed form 0.512951984720
+  I0(k) = pi*k**2/4 + 3*pi*k**4/64 + 5*pi*k**6/256 + 175*pi*k**8/16384 + O(k**9)
+  inverse of alpha - sin(alpha) = x^3/6: [(1/60, 1/1400, 1/25200)]
+  self-check: S(2) = 1.141593 = I0(2) = 1.141593 = pi - 2 = 1.141593
+
+Release angle theta_E (deg), energy label Lambda = E/(8 kappa), kappa = 0.05 w0^2; sim = Q 48000, 8 slow phases
+ start  Lambda0 | grid    exact   calc    leading  thresh | sim (mean +- std) | exact-grid  calc-exact  lead-exact  1line-exact  sim-exact
+    78   2.096  |  74.13   74.13   74.11   64.30    73.80 |  73.94 +- 0.07    |  -0.000      -0.020       -9.83       -6.08      -0.19
+    80   2.188  |  71.67   71.67   71.66   63.71    70.77 |  71.51 +- 0.05    |  +0.000      -0.013       -7.96       -4.64      -0.16
+    85   2.420  |  67.66   67.66   67.66   62.44    65.06 |  67.45 +- 0.06    |  +0.001      -0.006       -5.22       -2.74      -0.22
+    90   2.654  |  65.11   65.11   65.11   61.41    60.83 |  64.84 +- 0.05    |  +0.000      -0.003       -3.70       -1.79      -0.27
+    95   2.890  |  63.31   63.31   63.31   60.55    57.57 |  63.02 +- 0.06    |  -0.001      -0.002       -2.76       -1.25      -0.29
+   100   3.125  |  61.98   61.98   61.98   59.85    55.09 |  61.65 +- 0.08    |  -0.000      -0.001       -2.13       -0.92      -0.33
+   110   3.585  |  60.13   60.13   60.13   58.76    51.98 |  59.78 +- 0.08    |  -0.000      -0.000       -1.37       -0.54      -0.35
+   120   4.024  |  58.94   58.94   58.94   57.97    50.79 |  58.58 +- 0.08    |  +0.000      -0.000       -0.96       -0.36      -0.36
+   150   5.093  |  57.17   57.17   57.17   56.70    53.27 |    nan +-  nan    |  +0.002      -0.000       -0.48       -0.16       +nan
+   180   5.617  |  56.63   56.63   56.63   56.27    56.48 |    nan +-  nan    |  +0.003      -0.000       -0.36       -0.12       +nan
+Lambda_r -> 1 (start -> infinity): theta_E -> 53.13 deg (lower bound = pitchfork E = 8 kappa)
+max |grid - exact| over the tabulated starts: 0.0030 deg
+Lambda0 = 20 (deep-start check): Lambda_r - 1 exact 0.0209, leading 0.0205
+
+max |calculator - exact| over starts 78-180 deg: 0.020 deg
+max |leading - exact|    over starts 78-180 deg: 9.83 deg
+max |one-liner - exact|  over starts 78-180 deg: 6.08 deg
+leading formula within 0.5 deg of exact for starts >= 148 deg
+leading formula within 1.0 deg of exact for starts >= 119 deg
+one-liner formula within 0.5 deg of exact for starts >= 112 deg
+one-liner formula within 1.0 deg of exact for starts >= 99 deg
+threshold formula within 0.5 deg of exact from threshold up to 78.4 deg (theta_c = 75.88)

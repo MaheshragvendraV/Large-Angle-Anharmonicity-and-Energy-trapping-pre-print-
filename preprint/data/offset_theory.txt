@@ -1,0 +1,64 @@
+CHECK 1  exact pitchfork (Lame band edge sin^2(a/2) = 2k, i.e. total energy 8k) vs Hill/Floquet (fig5/threshold_theory)
+   k=0.010: theta_E(E=8k) =  23.0739 deg   Hill:  23.0739 deg
+   k=0.025: theta_E(E=8k) =  36.8699 deg   Hill:  36.8699 deg
+   k=0.050: theta_E(E=8k) =  53.1301 deg   Hill:  53.1301 deg
+   k=0.075: theta_E(E=8k) =  66.4218 deg   Hill:  66.4218 deg
+   k=0.100: theta_E(E=8k) =  78.4630 deg   Hill:  78.4630 deg
+CHECK 2  K2 in the linear limit must give -k^2 J/(8 w^3) (exact normal-mode frequencies to O(k^2))
+   K2/J at J=1e-6: -2.904465e-04   expected -2.904465e-04
+CHECK 3  E(theta_c,sim)/(16k) for all 11 simulated couplings (Lambda = 2 <=> E = 16k):
+   k=0.0050  theta_c sim   23.0149  E/(16k) = 1.000003   theta_c from E=16k:   23.0149  diff -0.0000 deg
+   k=0.0075  theta_c sim   28.2475  E/(16k) = 0.999998   theta_c from E=16k:   28.2475  diff +0.0000 deg
+   k=0.0100  theta_c sim   32.6875  E/(16k) = 0.999993   theta_c from E=16k:   32.6876  diff +0.0001 deg
+   k=0.0150  theta_c sim   40.2089  E/(16k) = 0.999990   theta_c from E=16k:   40.2091  diff +0.0002 deg
+   k=0.0200  theta_c sim   46.6360  E/(16k) = 0.999983   theta_c from E=16k:   46.6364  diff +0.0004 deg
+   k=0.0250  theta_c sim   52.3775  E/(16k) = 0.999975   theta_c from E=16k:   52.3782  diff +0.0007 deg
+   k=0.0350  theta_c sim   62.5559  E/(16k) = 0.999961   theta_c from E=16k:   62.5573  diff +0.0014 deg
+   k=0.0500  theta_c sim   75.8837  E/(16k) = 0.999952   theta_c from E=16k:   75.8858  diff +0.0021 deg
+   k=0.0700  theta_c sim   91.7364  E/(16k) = 1.000021   theta_c from E=16k:   91.7351  diff -0.0012 deg
+   k=0.0750  theta_c sim   95.5026  E/(16k) = 1.000066   theta_c from E=16k:   95.4986  diff -0.0040 deg
+   k=0.1000  theta_c sim  113.8111  E/(16k) = 1.000629   theta_c from E=16k:  113.7593  diff -0.0518 deg
+
+TABLE  (deg; B in s)   sim = simulation;  each model: value (model - sim)
+ k=0.010  theta_c sim   32.69 | eq4   32.41 ( -0.8%)  E1   32.60 (-0.26%)  K2   32.65 (-0.13%)  E=16k   32.688 (+0.000%)
+           pitchfork thE Hill  23.07 | E1  23.07  K2  23.07  E=8k  23.07
+           B sim    nan | w0/k 31.928 ( +nan%)  E1 31.767 ( +nan%)  K2 31.687 ( +nan%)  w(16k)/k 31.604 ( +nan%)  exact Floquet 31.605 ( +nan%)
+           release sim Q=6000/12k/48k/192k:  26.63  26.91  27.26  27.37 | calibrated cubic  27.30 (+0.67 vs Q=6000)  E1  27.32 (-0.05 vs 192k)  K2  27.38 (+0.01)  energy-anchored  27.44 (+0.82 vs 6000, +0.07 vs 192k)
+ k=0.025  theta_c sim   52.38 | eq4   51.25 ( -2.2%)  E1   52.02 (-0.68%)  K2   52.20 (-0.35%)  E=16k   52.378 (+0.001%)
+           pitchfork thE Hill  36.87 | E1  36.87  K2  36.87  E=8k  36.87
+           B sim 12.429 | w0/k 12.771 ( +2.7%)  E1 12.608 ( +1.4%)  K2 12.528 ( +0.8%)  w(16k)/k 12.441 (+0.09%)  exact Floquet 12.443 (+0.11%)
+           release sim Q=6000/12k/48k/192k:  43.46  43.77  44.12  44.19 | calibrated cubic  43.68 (+0.23 vs Q=6000)  E1  43.78 (-0.41 vs 192k)  K2  44.01 (-0.18)  energy-anchored  44.29 (+0.83 vs 6000, +0.10 vs 192k)
+ k=0.050  theta_c sim   75.88 | eq4   72.47 ( -4.5%)  E1   74.74 (-1.51%)  K2   75.29 (-0.78%)  E=16k   75.886 (+0.003%)
+           pitchfork thE Hill  53.13 | E1  53.11  K2  53.12  E=8k  53.13
+           B sim  6.039 | w0/k  6.386 ( +5.7%)  E1  6.220 ( +3.0%)  K2  6.139 ( +1.7%)  w(16k)/k  6.044 (+0.08%)  exact Floquet  6.048 (+0.16%)
+           release sim Q=6000/12k/48k/192k:  64.28  64.59  64.84  64.92 | calibrated cubic  63.17 (-1.11 vs Q=6000)  E1  63.43 (-1.49 vs 192k)  K2  64.15 (-0.77)  energy-anchored  65.11 (+0.83 vs 6000, +0.19 vs 192k)
+ k=0.075  theta_c sim   95.50 | eq4   88.76 ( -7.1%)  E1   93.09 (-2.53%)  K2   94.21 (-1.36%)  E=16k   95.499 (-0.004%)
+           pitchfork thE Hill  66.42 | E1  66.38  K2  66.40  E=8k  66.42
+           B sim    nan | w0/k  4.257 ( +nan%)  E1  4.088 ( +nan%)  K2  4.007 ( +nan%)  w(16k)/k  3.902 ( +nan%)  exact Floquet  3.909 ( +nan%)
+           release sim Q=6000/12k/48k/192k:  82.72  82.93  83.19  83.26 | calibrated cubic  79.41 (-3.31 vs Q=6000)  E1  79.85 (-3.41 vs 192k)  K2  81.38 (-1.88)  energy-anchored  83.57 (+0.85 vs 6000, +0.31 vs 192k)
+ k=0.100  theta_c sim  113.81 | eq4  102.49 ( -9.9%)  E1  109.43 (-3.85%)  K2  111.36 (-2.16%)  E=16k  113.759 (-0.046%)
+           pitchfork thE Hill  78.46 | E1  78.38  K2  78.41  E=8k  78.46
+           B sim  2.989 | w0/k  3.193 ( +6.8%)  E1  3.022 ( +1.1%)  K2  2.939 ( -1.7%)  w(16k)/k  2.821 (-5.59%)  exact Floquet  2.833 (-5.21%)
+           release sim Q=6000/12k/48k/192k: 101.72 101.79 102.02 102.19 | calibrated cubic  94.77 (-6.94 vs Q=6000)  E1  95.20 (-6.99 vs 192k)  K2  98.05 (-4.14)  energy-anchored 102.44 (+0.72 vs 6000, +0.25 vs 192k)
+
+BOOKKEEPING TEST: the paper's calibrated prediction, but with Lambda = 2 E_tot/E_tot(theta_c) (spring energy included)
+   k=0.010:  27.44   minus sim(Q=6000) = +0.82   (paper version: +0.67)
+   k=0.025:  44.29   minus sim(Q=6000) = +0.83   (paper version: +0.23)
+   k=0.050:  65.11   minus sim(Q=6000) = +0.83   (paper version: -1.11)
+   k=0.075:  83.58   minus sim(Q=6000) = +0.85   (paper version: -3.31)
+   k=0.100: 102.51   minus sim(Q=6000) = +0.80   (paper version: -6.94)
+
+ROBUSTNESS OF THE SIMULATED B: refit T_max = A - B ln(delta) [+ C delta] over delta <= 3, 1, 0.3 deg
+   k=0.025: B between 12.354 and 12.438 s   (energy-anchored 12.441, exact Floquet 12.443)
+   k=0.050: B between 6.008 and 6.057 s   (energy-anchored 6.044, exact Floquet 6.048)
+   k=0.100: B between 3.038 and 3.489 s   (energy-anchored 2.821, exact Floquet 2.833)
+
+START SCAN k = 0.05, Q = 48000 (8 slow phases): sim mean +- sd | energy-anchored | calibrated cubic (paper)
+      78:  73.94 +- 0.07 |  74.13 (+0.19) |  71.77 (-2.17)
+      80:  71.51 +- 0.05 |  71.67 (+0.16) |  69.43 (-2.08)
+      85:  67.45 +- 0.06 |  67.66 (+0.22) |  65.61 (-1.84)
+      90:  64.84 +- 0.05 |  65.11 (+0.27) |  63.17 (-1.68)
+      95:  63.02 +- 0.06 |  63.31 (+0.29) |  61.45 (-1.57)
+     100:  61.65 +- 0.08 |  61.98 (+0.33) |  60.17 (-1.48)
+     110:  59.78 +- 0.08 |  60.13 (+0.35) |  58.40 (-1.37)
+     120:  58.58 +- 0.08 |  58.94 (+0.36) |  57.27 (-1.31)

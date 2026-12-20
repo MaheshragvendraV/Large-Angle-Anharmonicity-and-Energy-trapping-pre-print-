@@ -1,0 +1,53 @@
+STEP 1  our own averaging of the potential over one fast cycle, fitted to
+        Vbar = c0 + cJ [J0(a1)+J0(a2)] + cx sqrt(1-z^2) cos(Delta)
+   k=kappa/w0^2   A(deg)     cJ        cx       cx/(k A^2/4)   fit error   ratio cx/cJ  vs  M&R eps*A^2/2 with eps=k | eps=k/2
+    0.010        30.0   -1.00000  -0.000685   -1.00000     8.7e-16      0.000685    0.001371 |  0.000685
+    0.010        75.0   -1.00000  -0.004284   -1.00000     1.3e-15      0.004284    0.008567 |  0.004284
+    0.010       110.0   -1.00000  -0.009215   -1.00000     2.3e-15      0.009215    0.018429 |  0.009215
+    0.050        30.0   -1.00000  -0.003427   -1.00000     1.8e-15      0.003427    0.006854 |  0.003427
+    0.050        75.0   -1.00000  -0.021418   -1.00000     1.1e-15      0.021418    0.042837 |  0.021418
+    0.050       110.0   -1.00000  -0.046073   -1.00000     2.9e-15      0.046073    0.092147 |  0.046073
+    0.100        30.0   -1.00000  -0.006854   -1.00000     1.5e-15      0.006854    0.013708 |  0.006854
+    0.100        75.0   -1.00000  -0.042837   -1.00000     5.0e-16      0.042837    0.085674 |  0.042837
+    0.100       110.0   -1.00000  -0.092147   -1.00000     2.3e-15      0.092147    0.184294 |  0.092147
+   -> cJ = -1 and cx = -k A^2/4 exactly (fit error ~1e-16): the exchange-to-Bessel ratio is k A^2/4.
+      M&R Eq. (8) has eps*beta*A^2/2, so it matches our equation (1) only with eps*beta = kappa/(2 w0^2).
+      (Same result by projecting the force: <-k(q1-q2) e^{-i w t}> gives i k (phi1-phi2)/(2w), not i k (phi1-phi2)/w.)
+
+STEP 2  threshold theta_c (deg): simulation vs our averaging vs M&R Eq. (14) both ways vs Kovaleva (4.3)
+   k        sim      own-avg   M&R14 eps=k/2   M&R14 eps=k   Kov4.3 (sine)   cubic sqrt(32k)   own/sim-1   M&R(k/2)/sim-1  M&R(k)/sim-1
+   0.0050    23.015    22.995     22.995         32.631        22.880          22.918         -0.08%      -0.08%       +41.78%
+   0.0075    28.247    28.211     28.211         40.103        27.999          28.069         -0.13%      -0.13%       +41.97%
+   0.0100    32.688    32.631     32.631         46.470        32.304          32.411         -0.17%      -0.17%       +42.17%
+   0.0150    40.209    40.103     40.103         57.324        39.499          39.696         -0.26%      -0.26%       +42.57%
+   0.0200    46.636    46.470     46.470         66.685        45.535          45.837         -0.36%      -0.36%       +42.99%
+   0.0250    52.378    52.141     52.141         75.129        50.827          51.247         -0.45%      -0.45%       +43.44%
+   0.0350    62.556    62.145     62.145         90.342        59.945          60.636         -0.66%      -0.66%       +44.42%
+   0.0500    75.884    75.129     75.129        110.900        71.305          72.474         -0.99%      -0.99%       +46.14%
+   0.0700    91.736    90.342     90.342        136.819        83.840          85.752         -1.52%      -1.52%       +49.14%
+   0.0750    95.503    93.909     93.909        143.322        86.648          88.762         -1.67%      -1.67%       +50.07%
+   0.1000   113.811   110.900    110.900        178.312        99.290         102.494         -2.56%      -2.56%       +56.67%
+   Small-coupling limit: M&R (14) -> eps = a^2/64. With eps = k/2 this is a = sqrt(32k) (the cubic dimer, which
+   the simulation approaches: +0.4 % at k = 0.005). With eps = k it is a = sqrt(64k), i.e. sqrt(2) = 1.41 x too large.
+
+STEP 3  pitchfork (in-phase mode unstable): exact Hill/Floquet test vs M&R Eq. (13) / Kovaleva Eq. (4.2)
+   formulas give Q = sqrt(a1^2+a2^2); per-pendulum amplitude = Q/sqrt(2); theta_E = energy-equivalent amplitude
+   k        exact a_pf  exact thE |  M&R13 eps=k/2: Q, Q/sqrt2, thE  |  Kov4.2: Q   |  M&R13 eps=k: Q/sqrt2, thE
+   0.0050     11.478     16.260 |   16.233  11.478  16.260   |   16.233    |   16.260  23.074
+   0.0075     14.070     19.948 |   19.898  14.070  19.948   |   19.898    |   19.948  28.358
+   0.0100     16.260     23.074 |   22.995  16.260  23.074   |   22.995    |   23.074  32.860
+   0.0150     19.948     28.358 |   28.211  19.948  28.358   |   28.211    |   28.358  40.536
+   0.0200     23.074     32.860 |   32.632  23.074  32.860   |   32.632    |   32.860  47.157
+   0.0250     25.842     36.870 |   36.546  25.842  36.870   |   36.546    |   36.870  53.131
+   0.0350     30.683     43.946 |   43.393  30.684  43.946   |   43.393    |   43.947  63.898
+   0.0500     36.870     53.130 |   52.143  36.870  53.131   |   52.143    |   53.134  78.469
+   0.0700     43.946     63.896 |   62.150  43.947  63.898   |   62.150    |   63.906  96.911
+   0.0750     45.573     66.422 |   64.452  45.575  66.425   |   64.452    |   66.434 101.560
+   0.1000     53.130     78.463 |   75.143  53.134  78.469   |   75.143    |   78.494 126.947
+   -> with eps = k/2, M&R (13) gives the exact pitchfork to within 0.01 deg for every coupling. With eps = k it is far off.
+   NOTE: Agent 2 compared Q = 52.14 deg directly with theta_E = 53.13 deg. These are different quantities:
+   Q/sqrt(2) = 36.87 deg is the per-pendulum amplitude (exact: 36.870 deg), and as theta_E it is 53.1 deg.
+
+VERDICT: the factor 2 is real. For OUR equation (1), M&R's formulas must be evaluated with eps*beta = kappa/(2 w0^2).
+  Kovaleva et al. use beta = kappa/w0^2 directly (their averaging already has the 1/2). Whether M&R's Eq. (1)
+  or their projection (Eqs. 4-6) carries the misprint cannot be decided from our side; say 'rescaled' in the text.

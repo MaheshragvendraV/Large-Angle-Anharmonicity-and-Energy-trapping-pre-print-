@@ -1,0 +1,19 @@
+theta_c (cutoff 50%, window 8 swaps, h = T0/400) = 75.8837 deg  [dossier: 75.9]
+   cutoff 30%: theta_c = 80.0441 deg
+   cutoff 75%: theta_c = 75.8837 deg
+   cutoff 90%: theta_c = 75.8837 deg
+   window 4 swaps instead of 8: theta_c = 75.8837 deg
+   step T0/800 instead of T0/400: theta_c = 75.8837 deg
+estimate eq.(10) sqrt(32 (w2-w1)/w0) = 71.61 deg
+averaged (cubic) dimer threshold sqrt(32 kappa)/w0 = 72.47 deg
+   start   5 deg: largest share to pendulum 2 = 99.94 %
+   start  75 deg: largest share to pendulum 2 = 99.91 %
+   start  76 deg: largest share to pendulum 2 = 46.48 %
+   start  80 deg: largest share to pendulum 2 = 30.11 %
+   start  90 deg: largest share to pendulum 2 = 17.52 %
+   start 120 deg: largest share to pendulum 2 = 6.89 %
+   start   5.00 deg: first full swap Tmax = 20.57 s (T50 = 10.56 s, T90 = 16.55 s)
+   start  75.00 deg: first full swap Tmax = 35.98 s (T50 = 17.99 s, T90 = 32.53 s)
+   start  75.50 deg: first full swap Tmax = 41.31 s (T50 = 20.74 s, T90 = 36.97 s)
+   start  75.70 deg: first full swap Tmax = 45.57 s (T50 = 22.89 s, T90 = 41.30 s)
+   start  75.75 deg: first full swap Tmax = 47.69 s (T50 = 23.87 s, T90 = 43.29 s)

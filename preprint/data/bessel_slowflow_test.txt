@@ -1,0 +1,34 @@
+SELF-TEST of the area routine on the cubic theory (Lambda0 = 2.645):
+   orbit area = 0.5144 (paper 0.514), release Lambda = 1.4511 (paper 1.451)
+
+CUBIC LIMIT CHECK: small-amplitude Bessel threshold -> sqrt(32 k)
+   k = 0.001: Bessel threshold 10.256 deg, sqrt(32k) = 10.249 deg
+   k = 0.005: Bessel threshold 22.995 deg, sqrt(32k) = 22.918 deg
+Bessel threshold (uncalibrated) vs simulated theta_c:
+   k = 0.025: 52.14 deg (sim 52.38)
+   k = 0.05: 75.13 deg (sim 75.88)
+   k = 0.1: 110.90 deg (sim 113.81)
+
+(1) start = 1.186 theta_c, slow-damping limit: simulation = mean over the 8 slow phases at Q = 6000
+    (data/adiabatic_breakdown_runs.csv, written by fig6_adiabatic_breakdown.py)
+   k      start    sim(Q=6000)  calibrated cubic   Bessel (uncal.)   Bessel - sim   cubic - sim
+   0.010    38.77      26.6          27.3             27.2           +0.6          +0.7
+   0.025    62.12      43.5          43.7             43.4           -0.0          +0.2
+   0.050    90.00      64.3          63.2             62.3           -2.0          -1.1
+   0.075   113.27      82.7          79.4             77.5           -5.2          -3.3
+   0.100   134.98     101.7          94.8             91.0          -10.8          -6.9
+
+(2) k = 0.05: release vs start angle (simulation = mean over 8 Q of data/release_vs_start.csv)
+   start   sim     calibrated cubic (cal - sim)   Bessel (Bessel - sim)
+      78   73.27    71.77 (-1.50)             70.12 (-3.14)
+      80   71.31    69.43 (-1.88)             68.07 (-3.24)
+      85   66.60    65.61 (-0.99)             64.58 (-2.02)
+      90   63.92    63.17 (-0.75)             62.30 (-1.62)
+      95   62.23    61.45 (-0.78)             60.67 (-1.55)
+     100   60.90    60.17 (-0.74)             59.45 (-1.46)
+     110   58.69    58.40 (-0.28)             57.74 (-0.95)
+     120   57.76    57.27 (-0.49)             56.62 (-1.14)
+   Bessel is 0.9 .. 3.2 deg BELOW the simulation; calibrated cubic 0.3 .. 1.9 deg below.
+
+VERDICT: the first-harmonic Bessel slow flow does NOT remove the offset; it is further from
+the simulation than the calibrated cubic theory at every coupling >= 0.05 and for every start angle.

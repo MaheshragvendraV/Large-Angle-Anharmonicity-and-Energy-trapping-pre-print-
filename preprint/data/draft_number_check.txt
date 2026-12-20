@@ -1,0 +1,54 @@
+w0 = 3.1321 1/s, T0 = 2.0061 s, w2-w1 = 0.1529 1/s, T_lin = 20.550 s
+Q for gamma = 0.001: 3132; energy left after 10 s: 99.00 %
+k=0.0050: theta_c =   23.015; eq.(4) sqrt(32k) =   22.92 ( 0.4 % low); eq.(10) =   22.89 ( 0.5 % low)
+k=0.0075: theta_c =   28.247; eq.(4) sqrt(32k) =   28.07 ( 0.6 % low); eq.(10) =   28.02 ( 0.8 % low)
+k=0.0100: theta_c =   32.688; eq.(4) sqrt(32k) =   32.41 ( 0.8 % low); eq.(10) =   32.33 ( 1.1 % low)
+k=0.0150: theta_c =   40.209; eq.(4) sqrt(32k) =   39.70 ( 1.3 % low); eq.(10) =   39.55 ( 1.6 % low)
+k=0.0200: theta_c =   46.636; eq.(4) sqrt(32k) =   45.84 ( 1.7 % low); eq.(10) =   45.61 ( 2.2 % low)
+k=0.0250: theta_c =   52.378; eq.(4) sqrt(32k) =   51.25 ( 2.2 % low); eq.(10) =   50.93 ( 2.8 % low)
+k=0.0350: theta_c =   62.556; eq.(4) sqrt(32k) =   60.64 ( 3.1 % low); eq.(10) =   60.12 ( 3.9 % low)
+k=0.0500: theta_c =   75.884; eq.(4) sqrt(32k) =   72.47 ( 4.5 % low); eq.(10) =   71.61 ( 5.6 % low)
+k=0.0700: theta_c =   91.736; eq.(4) sqrt(32k) =   85.75 ( 6.5 % low); eq.(10) =   84.34 ( 8.1 % low)
+k=0.0750: theta_c =   95.503; eq.(4) sqrt(32k) =   88.76 ( 7.1 % low); eq.(10) =   87.20 ( 8.7 % low)
+k=0.1000: theta_c =  113.811; eq.(4) sqrt(32k) =  102.49 ( 9.9 % low); eq.(10) =  100.13 (12.0 % low)
+slowing k=0.025: B = 12.43 s, w0/kappa = 12.77 s, ratio 0.973, 1/(w2-w1) = 12.93 s, B/T_lin = 0.306 = 3.9 % below 1/pi, R2 = 0.99996
+slowing k=0.05: B = 6.04 s, w0/kappa = 6.39 s, ratio 0.946, 1/(w2-w1) = 6.54 s, B/T_lin = 0.294 = 7.7 % below 1/pi, R2 = 0.99980
+slowing k=0.1: B = 2.99 s, w0/kappa = 3.19 s, ratio 0.936, 1/(w2-w1) = 3.35 s, B/T_lin = 0.284 = 10.7 % below 1/pi, R2 = 0.99493
+B x ln 10 at k=0.05: 13.9 s
+start  78.0: sim  73.27 +- 0.46 | calibrated  71.77 (sim higher by 1.50) | pure  65.05 (sim higher by 8.21)
+start  80.0: sim  71.31 +- 0.12 | calibrated  69.43 (sim higher by 1.88) | pure  63.61 (sim higher by 7.70)
+start  85.0: sim  66.60 +- 0.60 | calibrated  65.61 (sim higher by 0.99) | pure  60.98 (sim higher by 5.62)
+start  90.0: sim  63.92 +- 0.62 | calibrated  63.17 (sim higher by 0.75) | pure  59.17 (sim higher by 4.75)
+start  95.0: sim  62.23 +- 0.74 | calibrated  61.45 (sim higher by 0.78) | pure  57.85 (sim higher by 4.38)
+start 100.0: sim  60.90 +- 0.49 | calibrated  60.17 (sim higher by 0.74) | pure  56.84 (sim higher by 4.06)
+start 110.0: sim  58.69 +- 0.97 | calibrated  58.41 (sim higher by 0.28) | pure  55.41 (sim higher by 3.27)
+start 120.0: sim  57.76 +- 0.63 | calibrated  57.27 (sim higher by 0.49) | pure  54.46 (sim higher by 3.30)
+calibrated theory: sim higher by 0.28 .. 1.88 deg; pure cubic: 3.27 .. 8.21 deg
+calibrated prediction for a 150 deg start: Lambda0 = 4.94, release at theta_E = 55.6 deg
+calibrated prediction for a 180 deg start: Lambda0 = 5.29, release at theta_E = 55.2 deg
+calibrated theory's own limit (Lambda = 1): 51.54 deg
+number of couplings in threshold_vs_coupling.csv (Figure 2): 11
+k=0.05: rescaled M&R (14) 75.13 deg (1.0 % below sim); Kovaleva (4.3) 71.31 deg (6.0 % below)
+k=0.1: rescaled M&R (14) 110.90 deg (2.6 % below sim); Kovaleva (4.3) 99.29 deg (12.8 % below)
+bessel_slowflow_test.txt: 0.100   134.98     101.7          94.8             91.0          -10.8          -6.9 | Bessel is 0.9 .. 3.2 deg BELOW the simulation; calibrated cubic 0.3 .. 1.9 deg below.
+strong_coupling_limit.txt: (b) rescaled M&R Eq. (14) (Bessel, eps = k/2)   : k = 0.2022 | formula). The full equations stop trapping earlier: no start from rest is trapped for k >= 0.175
+---- pass 5 (draft v3) ----
+90 deg start, k=0.05: E0 = 1.06169 w0^2 (spring share 5.8 %), Lambda0 = 2.6542, I0 = 0.51023, alpha_r = 1.17955, Lambda_r = 1.4479, E_r = 8k Lambda_r = 0.5791 w0^2, theta_E = 65.11 deg
+180 deg start: release 56.63 deg; lower bound (E = 8k) 53.13 deg
+eq. (10): theta_c(0.05) = 75.886 deg; max |error| over 11 couplings 0.046 %; check (1-cos)+k th^2/2 at 75.886: 0.7561 + 0.0439
+eq. (11) k=0.025: w/w0 = 0.9742, B = 12.441 s (w0/kappa = 12.771 s)
+eq. (11) k=0.05: w/w0 = 0.9465, B = 6.044 s (w0/kappa = 6.386 s)
+eq. (11) k=0.1: w/w0 = 0.8837, B = 2.821 s (w0/kappa = 3.193 s)
+start  78.0: Q=48000 sim  73.94 +- 0.07 | energy-label prediction  74.13 (+0.19)
+start  80.0: Q=48000 sim  71.51 +- 0.05 | energy-label prediction  71.67 (+0.16)
+start  85.0: Q=48000 sim  67.45 +- 0.06 | energy-label prediction  67.66 (+0.22)
+start  90.0: Q=48000 sim  64.84 +- 0.05 | energy-label prediction  65.11 (+0.27)
+start  95.0: Q=48000 sim  63.02 +- 0.06 | energy-label prediction  63.31 (+0.29)
+start 100.0: Q=48000 sim  61.65 +- 0.08 | energy-label prediction  61.98 (+0.33)
+start 110.0: Q=48000 sim  59.78 +- 0.08 | energy-label prediction  60.13 (+0.35)
+start 120.0: Q=48000 sim  58.58 +- 0.08 | energy-label prediction  58.94 (+0.36)
+start scan, prediction - sim: +0.16 .. +0.36 deg
+high Q (1.92e5), prediction - sim: k=0.010: +0.07, k=0.025: +0.10, k=0.050: +0.19, k=0.075: +0.31, k=0.100: +0.25
+spring share of the start energy, start 1.186 theta_c, k=0.01: 1.0 %
+spring share of the start energy, start 1.186 theta_c, k=0.1: 14.0 %
+figS3 (energy label): energy error  mean over phases : R^2 vs p = 0.975   vs Q = 0.456 | energy error  phase scatter sd : R^2 vs p = 0.966   vs Q = 0.619 | degree error  mean over phases : R^2 vs p = 0.595   vs Q = 0.968 | degree error  phase scatter sd : R^2 vs p = 0.519   vs Q = 0.749 | k = 0.010: p_break = 0.0333  (Q = 3000) | k = 0.025: p_break = 0.0267  (Q = 1500) | k = 0.050: p_break = 0.0333  (Q = 600) | k = 0.075: p_break = 0.0222  (Q = 600) | k = 0.100: p_break = 0.0167  (Q = 600)

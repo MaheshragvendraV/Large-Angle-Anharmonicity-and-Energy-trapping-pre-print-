@@ -21,6 +21,32 @@ Next, I joined two identical pendulums with a weak spring. At small angles, the 
 
 This switch from sharing energy to trapping it is called energy localization. It's a key idea in nonlinear physics, and it also appears in molecules, optical lattices and Bose–Einstein condensates. Two coupled pendulums offer a simple, visual way to see it, using only classical mechanics and careful numerical simulation.
 
+## What's in this repo
+
+| Folder | What it is |
+|---|---|
+| `poster/` | NUPC 2026 A0 poster (PDF) |
+| `poster-code/` | Poster simulation code (`simulate.py`, `plots.py`), data CSVs and figures |
+| `preprint/Energy_self-trapping_preprint_v4.pdf` | Preprint draft v4 |
+| `preprint/code/` | All preprint scripts: RK4 model, threshold search, critical slowing, memory gap, trapped orbit, adiabatic breakdown, release formula, offset theory, `calc.py`, `fig4.py`, `run_all.py` |
+| `preprint/data/` | Every data file behind the preprint numbers (CSVs and summaries) |
+| `preprint/figures/` | All preprint figures (main + supplementary) |
+| `preprint/latex/` | LaTeX source, bibliography and figure PDFs |
+| `figures/` | Figures used in this README |
+
+### Run it
+
+```bash
+# poster results (~2 min)
+cd poster-code && pip install -r requirements.txt
+python simulate.py && python plots.py
+
+# preprint results
+cd ../preprint/code && pip install -r requirements.txt
+python run_all.py          # writes ../data and ../figures
+python calc.py; python fig4.py
+```
+
 ## Full results (all numbers on the poster)
 
 All runs: L = 1 m, g = 9.81 m/s², so ω₀ = 3.13 s⁻¹ and T₀ = 2.006 s. Pendulums are released from rest. Solver: fourth-order Runge–Kutta (RK4) in Python/NumPy, 2000 steps per period, amplitudes 5° to 179°.

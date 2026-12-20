@@ -1,0 +1,24 @@
+(1) localised periodic orbit followed from a = 120 deg down to a = 36.891 deg (b = 36.849 deg, theta_E = 53.13 deg), 88 orbits
+    largest |non-trivial Floquet multiplier| along the branch: 1.000010 (1 = stable, on the unit circle); worst closure error 8.4e-11
+    in-phase mode loses stability (trace = 2) at amplitude 36.870 deg -> total-energy amplitude theta_E = 53.13 deg: the trapped orbit is born/vanishes here
+(2) adiabatic separatrix-crossing prediction for a 90 deg start, energy label Lambda = E/(8 kappa): Lambda0 = 2.6542, I0 = 0.5102, Lambda_r = 1.4479, release at theta_E = 65.11 deg
+    (old conventions, not plotted: calibrated 63.2 deg, pure cubic 59.2 deg)
+    averaged-theory point where the trapped state vanishes (Lambda = 1, E = 8 kappa): 53.13 deg; full system (Hill test): 53.13 deg
+(3) full damped simulation, release theta_E@50 (mean +- std over 8 Q in 3000..6000) vs prediction:
+    start  78.0: simulated  73.3 +- 0.5 deg | energy-label prediction 74.13 | trapped orbit vanishes at 53.1
+    start  80.0: simulated  71.3 +- 0.1 deg | energy-label prediction 71.67 | trapped orbit vanishes at 53.1
+    start  85.0: simulated  66.6 +- 0.6 deg | energy-label prediction 67.66 | trapped orbit vanishes at 53.1
+    start  90.0: simulated  63.9 +- 0.6 deg | energy-label prediction 65.11 | trapped orbit vanishes at 53.1
+    start  95.0: simulated  62.2 +- 0.7 deg | energy-label prediction 63.31 | trapped orbit vanishes at 53.1
+    start 100.0: simulated  60.9 +- 0.5 deg | energy-label prediction 61.98 | trapped orbit vanishes at 53.1
+    start 110.0: simulated  58.7 +- 1.0 deg | energy-label prediction 60.13 | trapped orbit vanishes at 53.1
+    start 120.0: simulated  57.8 +- 0.6 deg | energy-label prediction 58.94 | trapped orbit vanishes at 53.1
+(4) start scan at Q = 48000 (offset_startscan_runs.csv, 8 slow phases) vs energy-label prediction:
+    start  78.0: simulated  73.94 +- 0.07 deg | prediction  74.13 (prediction - sim +0.19)
+    start  80.0: simulated  71.51 +- 0.05 deg | prediction  71.67 (prediction - sim +0.16)
+    start  85.0: simulated  67.45 +- 0.06 deg | prediction  67.66 (prediction - sim +0.22)
+    start  90.0: simulated  64.84 +- 0.05 deg | prediction  65.11 (prediction - sim +0.27)
+    start  95.0: simulated  63.02 +- 0.06 deg | prediction  63.31 (prediction - sim +0.29)
+    start 100.0: simulated  61.65 +- 0.08 deg | prediction  61.98 (prediction - sim +0.33)
+    start 110.0: simulated  59.78 +- 0.08 deg | prediction  60.13 (prediction - sim +0.35)
+    start 120.0: simulated  58.58 +- 0.08 deg | prediction  58.94 (prediction - sim +0.36)

@@ -1,0 +1,8 @@
+kappa = 0.05 w0^2, start 90.0 deg, 64 values of Q in 3000..6000
+release theta_E@50: mean 64.13 deg, sd 0.54, range 62.78..64.79
+last trapped hump theta_E: range 64.68..66.95 deg
+sharp common crossing energy exists: False  (largest release 64.79 vs smallest last-trapped hump 64.68; overlap misses by 0.11 deg)
+   -> crossing angle theta_x = 64.73 deg (adiabatic theory, energy label: 65.11 deg; old calibrated: 63.17 deg)
+energy lost per slow cycle near the crossing: 1.47 +- 0.27 deg  -> waiting picture predicts sd = 0.42 deg (measured 0.54)
+release angle vs slow phase xi (computed without using the release): Pearson r = 0.945 (p = 7.9e-32), Spearman = 0.970; slope 1.25 deg per cycle
+xi range -0.03..1.41 (expected 0..~1)

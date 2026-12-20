@@ -1,0 +1,537 @@
+
+===== verification.py =====
+[PASS] T1 energy conservation (gamma=0, h=T0/400, 300 s, starts 90/75/120 deg): max relative drift = 8.5e-09, 9.4e-09, 7.7e-09
+[PASS] T1b energy drift at h=T0/800 (90 deg, 300 s): 2.7e-10 (ratio 31.3, expected ~16)
+[PASS] T2a normal-mode frequencies at 0.5 deg: in-phase 3.132077 vs 3.132092 s^-1 (rel 4.8e-06); anti-phase 3.284952 vs 3.284966 s^-1 (rel 4.3e-06) [expected anharmonic shift ~ (0.5 deg)^2/16 = 4.8e-06]
+[PASS] T2b beat at 0.5 deg vs linear analytic solution (60 s): max |theta - linear| / amplitude = 6.4e-04
+[PASS] T2c swap time vs linear theory pi/(w2-w1): 0.5 deg: 20.562 s, 5 deg: 20.567 s, theory 20.550 s (dossier: 20.57 s vs 20.55 s; difference is the h-grid and the fast 2*w0 ripple on s2, not an error)
+[PASS] T2d single-pendulum period vs exact elliptic integral (h = T0/2000): 10 deg: 8.1e-13, 90 deg: 3.8e-13, 150 deg: 4.8e-13, 170 deg: 6.0e-13
+[PASS] T3a RK4 convergence order (state at t = 10 s, 90 deg start): |y(h)-y(h/2)| for h=T0/100..T0/1600: 4.6e-06, 3.0e-07, 2.2e-08, 1.4e-09, 9.2e-11; ratios per halving 15.3, 14.0, 15.1, 15.5 -> order 3.96
+[PASS] T3b halve the step (T0/400 -> T0/800): derived numbers change < 0.1 %: max s2 at 80 deg: 0.30106 -> 0.30106 (4.1e-09); max s2 at 90 deg: 0.175241 -> 0.175241 (1.6e-06); T_swap at 75 deg: 35.9838 -> 35.9813 (7.0e-05); theta_c: 75.8837 -> 75.8837 (0.0e+00)
+[PASS] T4 RK4 (h=T0/400) vs solve_ivp DOP853 (tol 1e-12) over 164 s: largest angle difference 1.9e-07 rad (details below)
+[PASS] T5 symmetry: swap labels (and theta -> -theta) gives the mirrored motion: label swap max difference 0.0e+00 rad, sign flip 0.0e+00 rad
+done
+===== verification.py finished in 38 s =====
+
+===== fig1_threshold.py =====
+theta_c (cutoff 50%, window 8 swaps, h = T0/400) = 75.8837 deg  [dossier: 75.9]
+   cutoff 30%: theta_c = 80.0441 deg
+   cutoff 75%: theta_c = 75.8837 deg
+   cutoff 90%: theta_c = 75.8837 deg
+   window 4 swaps instead of 8: theta_c = 75.8837 deg
+   step T0/800 instead of T0/400: theta_c = 75.8837 deg
+estimate eq.(10) sqrt(32 (w2-w1)/w0) = 71.61 deg
+averaged (cubic) dimer threshold sqrt(32 kappa)/w0 = 72.47 deg
+   start   5 deg: largest share to pendulum 2 = 99.94 %
+   start  75 deg: largest share to pendulum 2 = 99.91 %
+   start  76 deg: largest share to pendulum 2 = 46.48 %
+   start  80 deg: largest share to pendulum 2 = 30.11 %
+   start  90 deg: largest share to pendulum 2 = 17.52 %
+   start 120 deg: largest share to pendulum 2 = 6.89 %
+   start   5.00 deg: first full swap Tmax = 20.57 s (T50 = 10.56 s, T90 = 16.55 s)
+   start  75.00 deg: first full swap Tmax = 35.98 s (T50 = 17.99 s, T90 = 32.53 s)
+   start  75.50 deg: first full swap Tmax = 41.31 s (T50 = 20.74 s, T90 = 36.97 s)
+   start  75.70 deg: first full swap Tmax = 45.57 s (T50 = 22.89 s, T90 = 41.30 s)
+   start  75.75 deg: first full swap Tmax = 47.69 s (T50 = 23.87 s, T90 = 43.29 s)
+fig1 done
+===== fig1_threshold.py finished in 41 s =====
+
+===== fig2_threshold_map.py =====
+coarse brackets: [(np.float64(23.0), np.float64(23.5)), (np.float64(28.0), np.float64(28.5)), (np.float64(32.5), np.float64(33.0)), (np.float64(40.0), np.float64(40.5)), (np.float64(46.5), np.float64(47.0)), (np.float64(52.0), np.float64(52.5)), (np.float64(62.5), np.float64(63.0)), (np.float64(75.5), np.float64(76.0)), (np.float64(91.5), np.float64(92.0)), (np.float64(95.5), np.float64(96.0)), (np.float64(113.5), np.float64(114.0))]
+   bracket widths (deg): [0.0294117647 0.0294117647 0.0294117647 0.0294117647 0.0294117647
+ 0.0294117647 0.0294117647 0.0294117647 0.0294117647 0.0294117647
+ 0.0294117647]
+   bracket widths (deg): [0.0017301038 0.0017301038 0.0017301038 0.0017301038 0.0017301038
+ 0.0017301038 0.0017301038 0.0017301038 0.0017301038 0.0017301038
+ 0.0017301038]
+   bracket widths (deg): [0.0001017708 0.0001017708 0.0001017708 0.0001017708 0.0001017708
+ 0.0001017708 0.0001017708 0.0001017708 0.0001017708 0.0001017708
+ 0.0001017708]
+ kappa/w0^2  theta_c(sim)  dossier  estimate(10)  diff   cubic-dimer sqrt(32k)
+   0.0050      23.015     23.0       22.89     0.5%     22.92
+   0.0075      28.247     28.3       28.02     0.8%     28.07
+   0.0100      32.688     32.7       32.33     1.1%     32.41
+   0.0150      40.209     40.2       39.55     1.6%     39.70
+   0.0200      46.636     46.6       45.61     2.2%     45.84
+   0.0250      52.378     52.4       50.93     2.8%     51.25
+   0.0350      62.556     62.6       60.12     3.9%     60.64
+   0.0500      75.884     75.9       71.61     5.6%     72.47
+   0.0700      91.736     91.7       84.34     8.1%     85.75
+   0.0750      95.503      nan       87.20     8.7%     88.76
+   0.1000     113.811    113.8      100.13    12.0%    102.49
+pitchfork theta_E (Hill): [16.26  19.948 23.074 28.358 32.86  36.87  43.946 53.13  63.896 66.422
+ 78.463]
+fig2 done
+===== fig2_threshold_map.py finished in 87 s =====
+
+===== threshold_theory.py =====
+STEP 1  our own averaging of the potential over one fast cycle, fitted to
+        Vbar = c0 + cJ [J0(a1)+J0(a2)] + cx sqrt(1-z^2) cos(Delta)
+   k=kappa/w0^2   A(deg)     cJ        cx       cx/(k A^2/4)   fit error   ratio cx/cJ  vs  M&R eps*A^2/2 with eps=k | eps=k/2
+    0.010        30.0   -1.00000  -0.000685   -1.00000     8.7e-16      0.000685    0.001371 |  0.000685
+    0.010        75.0   -1.00000  -0.004284   -1.00000     1.3e-15      0.004284    0.008567 |  0.004284
+    0.010       110.0   -1.00000  -0.009215   -1.00000     2.3e-15      0.009215    0.018429 |  0.009215
+    0.050        30.0   -1.00000  -0.003427   -1.00000     1.8e-15      0.003427    0.006854 |  0.003427
+    0.050        75.0   -1.00000  -0.021418   -1.00000     1.1e-15      0.021418    0.042837 |  0.021418
+    0.050       110.0   -1.00000  -0.046073   -1.00000     2.9e-15      0.046073    0.092147 |  0.046073
+    0.100        30.0   -1.00000  -0.006854   -1.00000     1.5e-15      0.006854    0.013708 |  0.006854
+    0.100        75.0   -1.00000  -0.042837   -1.00000     5.0e-16      0.042837    0.085674 |  0.042837
+    0.100       110.0   -1.00000  -0.092147   -1.00000     2.3e-15      0.092147    0.184294 |  0.092147
+   -> cJ = -1 and cx = -k A^2/4 exactly (fit error ~1e-16): the exchange-to-Bessel ratio is k A^2/4.
+      M&R Eq. (8) has eps*beta*A^2/2, so it matches our equation (1) only with eps*beta = kappa/(2 w0^2).
+      (Same result by projecting the force: <-k(q1-q2) e^{-i w t}> gives i k (phi1-phi2)/(2w), not i k (phi1-phi2)/w.)
+
+STEP 2  threshold theta_c (deg): simulation vs our averaging vs M&R Eq. (14) both ways vs Kovaleva (4.3)
+   k        sim      own-avg   M&R14 eps=k/2   M&R14 eps=k   Kov4.3 (sine)   cubic sqrt(32k)   own/sim-1   M&R(k/2)/sim-1  M&R(k)/sim-1
+   0.0050    23.015    22.995     22.995         32.631        22.880          22.918         -0.08%      -0.08%       +41.78%
+   0.0075    28.247    28.211     28.211         40.103        27.999          28.069         -0.13%      -0.13%       +41.97%
+   0.0100    32.688    32.631     32.631         46.470        32.304          32.411         -0.17%      -0.17%       +42.17%
+   0.0150    40.209    40.103     40.103         57.324        39.499          39.696         -0.26%      -0.26%       +42.57%
+   0.0200    46.636    46.470     46.470         66.685        45.535          45.837         -0.36%      -0.36%       +42.99%
+   0.0250    52.378    52.141     52.141         75.129        50.827          51.247         -0.45%      -0.45%       +43.44%
+   0.0350    62.556    62.145     62.145         90.342        59.945          60.636         -0.66%      -0.66%       +44.42%
+   0.0500    75.884    75.129     75.129        110.900        71.305          72.474         -0.99%      -0.99%       +46.14%
+   0.0700    91.736    90.342     90.342        136.819        83.840          85.752         -1.52%      -1.52%       +49.14%
+   0.0750    95.503    93.909     93.909        143.322        86.648          88.762         -1.67%      -1.67%       +50.07%
+   0.1000   113.811   110.900    110.900        178.312        99.290         102.494         -2.56%      -2.56%       +56.67%
+   Small-coupling limit: M&R (14) -> eps = a^2/64. With eps = k/2 this is a = sqrt(32k) (the cubic dimer, which
+   the simulation approaches: +0.4 % at k = 0.005). With eps = k it is a = sqrt(64k), i.e. sqrt(2) = 1.41 x too large.
+
+STEP 3  pitchfork (in-phase mode unstable): exact Hill/Floquet test vs M&R Eq. (13) / Kovaleva Eq. (4.2)
+   formulas give Q = sqrt(a1^2+a2^2); per-pendulum amplitude = Q/sqrt(2); theta_E = energy-equivalent amplitude
+   k        exact a_pf  exact thE |  M&R13 eps=k/2: Q, Q/sqrt2, thE  |  Kov4.2: Q   |  M&R13 eps=k: Q/sqrt2, thE
+   0.0050     11.478     16.260 |   16.233  11.478  16.260   |   16.233    |   16.260  23.074
+   0.0075     14.070     19.948 |   19.898  14.070  19.948   |   19.898    |   19.948  28.358
+   0.0100     16.260     23.074 |   22.995  16.260  23.074   |   22.995    |   23.074  32.860
+   0.0150     19.948     28.358 |   28.211  19.948  28.358   |   28.211    |   28.358  40.536
+   0.0200     23.074     32.860 |   32.632  23.074  32.860   |   32.632    |   32.860  47.157
+   0.0250     25.842     36.870 |   36.546  25.842  36.870   |   36.546    |   36.870  53.131
+   0.0350     30.683     43.946 |   43.393  30.684  43.946   |   43.393    |   43.947  63.898
+   0.0500     36.870     53.130 |   52.143  36.870  53.131   |   52.143    |   53.134  78.469
+   0.0700     43.946     63.896 |   62.150  43.947  63.898   |   62.150    |   63.906  96.911
+   0.0750     45.573     66.422 |   64.452  45.575  66.425   |   64.452    |   66.434 101.560
+   0.1000     53.130     78.463 |   75.143  53.134  78.469   |   75.143    |   78.494 126.947
+   -> with eps = k/2, M&R (13) gives the exact pitchfork to within 0.01 deg for every coupling. With eps = k it is far off.
+   NOTE: Agent 2 compared Q = 52.14 deg directly with theta_E = 53.13 deg. These are different quantities:
+   Q/sqrt(2) = 36.87 deg is the per-pendulum amplitude (exact: 36.870 deg), and as theta_E it is 53.1 deg.
+
+VERDICT: the factor 2 is real. For OUR equation (1), M&R's formulas must be evaluated with eps*beta = kappa/(2 w0^2).
+  Kovaleva et al. use beta = kappa/w0^2 directly (their averaging already has the 1/2). Whether M&R's Eq. (1)
+  or their projection (Eqs. 4-6) carries the misprint cannot be decided from our side; say 'rescaled' in the text.
+wrote data/factor2_check.txt and data/theory_thresholds.csv
+===== threshold_theory.py finished in 6 s =====
+
+===== fig3_slowing.py =====
+   bracket widths (deg): [0.0117647059 0.0117647059 0.0117647059]
+   bracket widths (deg): [0.0006920415 0.0006920415 0.0006920415]
+   bracket widths (deg): [4.0708324853e-05 4.0708324860e-05 4.0708324846e-05]
+   bracket widths (deg): [2.3946073497e-06 2.3946073497e-06 2.3946073355e-06]
+   bracket widths (deg): [1.408592567e-07 1.408592567e-07 1.408592567e-07]
+   bracket widths (deg): [8.2858377937e-09 8.2858377937e-09 8.2858377937e-09]
+theta_c: [ 52.377501554  75.883683469 113.810909889]
+kappa 0.05: theta_c(h=T0/400) = 75.883683469, theta_c(h=T0/800) = 75.883683433, shift -3.6e-08 deg
+kappa 0.025: swap time grows smoothly down to delta = 1e-06 deg
+kappa 0.05: swap time grows smoothly down to delta = 1e-06 deg
+kappa 0.1: irregular (chaotic-layer) swap times for delta <= 1.0e-04 deg -> excluded from the fit
+
+ kappa   measure  slope B (s per e-fold)  theory w0/kappa  ratio   R^2      B/T_lin (theory 1/pi=0.318)
+ 0.025   Tmax      12.429                 12.771        0.973  0.99996  0.3060
+ 0.025   T90       12.421                 12.771        0.973  0.99998  0.3058
+ 0.025   T50        6.214                  6.386        0.973  0.99997  0.1530
+ 0.050   Tmax       6.039                  6.386        0.946  0.99980  0.2939
+ 0.050   T90        6.059                  6.386        0.949  0.99992  0.2949
+ 0.050   T50        3.020                  3.193        0.946  0.99989  0.1469
+ 0.100   Tmax       2.989                  3.193        0.936  0.99493  0.2844
+ 0.100   T90        3.012                  3.193        0.943  0.99563  0.2866
+ 0.100   T50        1.504                  1.596        0.942  0.99384  0.1431
+
+ power-law check (log T vs log delta), Tmax:
+   kappa 0.025: exponent 0.081, R^2 = 0.9797
+   kappa 0.05: exponent 0.078, R^2 = 0.9804
+   kappa 0.1: exponent 0.094, R^2 = 0.9937
+fig3 done
+===== fig3_slowing.py finished in 180 s =====
+
+===== fig4_memory_gap.py =====
+SET 1  dossier Table 5 (kappa = 0.05, start 90 deg)   [dossier values in brackets]
+  gamma 0.0005 (Q  6264): opens t =  1348.8 s [1349], W2@50 = 61.4 deg [61.4], W1@50 = 55.3, A1@50 = 44.5, E@50 = 63.7, E@40 = 66.3, E@60 = 63.5 | h/2: t = 1348.8 s, E@50 = 63.69, W2@50 = 61.41
+  gamma 0.0010 (Q  3132): opens t =   650.4 s [650], W2@50 = 63.1 deg [63.1], W1@50 = 53.6, A1@50 = 44.7, E@50 = 64.5, E@40 = 66.8, E@60 = 64.1 | h/2: t = 650.4 s, E@50 = 64.54, W2@50 = 63.09
+  gamma 0.0020 (Q  1566): opens t =   335.4 s [335], W2@50 = 63.2 deg [63.2], W1@50 = 58.4, A1@50 = 44.6, E@50 = 63.8, E@40 = 64.4, E@60 = 63.2 | h/2: t = 335.4 s, E@50 = 63.83, W2@50 = 63.18
+  gamma 0.0050 (Q   626): opens t =   154.9 s [155], W2@50 = 61.4 deg [61.3], W1@50 = 60.8, A1@50 = 43.2, E@50 = 60.3, E@40 = 61.1, E@60 = 59.5 | h/2: t = 154.9 s, E@50 = 60.32, W2@50 = 61.36
+  gamma 0.0100 (Q   313): opens t =    71.8 s [72], W2@50 = 70.3 deg [70.3], W1@50 = 61.9, A1@50 = 43.7, E@50 = 62.2, E@40 = 65.6, E@60 = 59.0 | h/2: t = 71.8 s, E@50 = 62.24, W2@50 = 70.30
+
+SET 2  MAP: release angle E@50 (deg) [W2@50 in brackets]
+  kappa  theta_c  start  | Q= 6000 | Q= 3000 | Q= 1500 | Q=  600 | Q=  300 | Q=  150
+  0.010   32.69   38.77 |  26.1 [ 26.2] |  25.6 [ 26.5] |  26.1 [ 30.4] |  22.7 [ 38.5] |  19.5 [ 38.8] |  19.0 [ 38.8]
+  0.025   52.38   62.12 |  43.7 [ 43.1] |  43.2 [ 43.2] |  42.4 [ 43.4] |  42.5 [ 48.4] |  40.3 [ 61.7] |  24.2 [ 55.0]
+  0.050   75.88   90.00 |  63.4 [ 61.1] |  64.5 [ 63.1] |  61.2 [ 60.0] |  57.4 [ 57.9] |  62.4 [ 69.2] |  58.5 [ 90.0]
+  0.075   95.50  113.27 |  82.1 [ 78.0] |  82.9 [ 79.5] |  79.9 [ 76.9] |  76.2 [ 75.0] |  80.9 [ 84.8] |  63.3 [ 68.5]
+  0.100  113.81  134.98 | 101.1 [ 94.0] | 101.8 [ 95.2] |  98.9 [ 92.9] | 100.5 [ 97.3] |  97.9 [ 97.5] |  93.7 [101.3]
+  release angle / theta_c (E@50):
+  0.010: 0.799  0.784  0.799  0.694  0.597  0.582   gap theta_c - E@50 (deg): 6.6 7.1 6.6 10.0 13.2 13.7
+  0.025: 0.834  0.825  0.809  0.811  0.770  0.463   gap theta_c - E@50 (deg): 8.7 9.2 10.0 9.9 12.0 28.1
+  0.050: 0.835  0.850  0.807  0.757  0.822  0.771   gap theta_c - E@50 (deg): 12.5 11.4 14.7 18.4 13.5 17.4
+  0.075: 0.859  0.868  0.836  0.798  0.847  0.663   gap theta_c - E@50 (deg): 13.4 12.6 15.6 19.3 14.6 32.2
+  0.100: 0.888  0.895  0.869  0.883  0.861  0.823   gap theta_c - E@50 (deg): 12.7 12.0 15.0 13.3 15.9 20.1
+
+SET 3  start-angle test, kappa = 0.05: E@50 [W2@50]
+  start  80.0: Q=6000  71.4 [ 70.0]   Q=1500  67.9 [ 67.4]
+  start  85.0: Q=6000  66.6 [ 64.8]   Q=1500  64.3 [ 63.6]
+  start  90.0: Q=6000  63.4 [ 61.1]   Q=1500  61.2 [ 60.0]
+  start 100.0: Q=6000  60.9 [ 58.0]   Q=1500  61.1 [ 60.8]
+  start 110.0: Q=6000  59.7 [ 54.2]   Q=1500  59.2 [ 58.1]
+  start 120.0: Q=6000  58.5 [ 52.7]   Q=1500  58.0 [ 56.4]
+
+Definition sensitivity, light damping (Q >= 600), release/theta_c over all kappa:  E_50: 0.694-0.895;  E_40: 0.720-0.936;  E_60: 0.670-0.890;  W2_50: 0.763-1.179;  W1_50: 0.697-0.876;  A1_50: 0.497-0.606
+fig4 done
+===== fig4_memory_gap.py finished in 67 s =====
+
+===== fig5_trapped_orbit.py =====
+(1) localised periodic orbit followed from a = 120 deg down to a = 36.891 deg (b = 36.849 deg, theta_E = 53.13 deg), 88 orbits
+    largest |non-trivial Floquet multiplier| along the branch: 1.000010 (1 = stable, on the unit circle); worst closure error 8.4e-11
+    in-phase mode loses stability (trace = 2) at amplitude 36.870 deg -> total-energy amplitude theta_E = 53.13 deg: the trapped orbit is born/vanishes here
+(2) adiabatic separatrix-crossing prediction for a 90 deg start, energy label Lambda = E/(8 kappa): Lambda0 = 2.6542, I0 = 0.5102, Lambda_r = 1.4479, release at theta_E = 65.11 deg
+    (old conventions, not plotted: calibrated 63.2 deg, pure cubic 59.2 deg)
+    averaged-theory point where the trapped state vanishes (Lambda = 1, E = 8 kappa): 53.13 deg; full system (Hill test): 53.13 deg
+(3) full damped simulation, release theta_E@50 (mean +- std over 8 Q in 3000..6000) vs prediction:
+    start  78.0: simulated  73.3 +- 0.5 deg | energy-label prediction 74.13 | trapped orbit vanishes at 53.1
+    start  80.0: simulated  71.3 +- 0.1 deg | energy-label prediction 71.67 | trapped orbit vanishes at 53.1
+    start  85.0: simulated  66.6 +- 0.6 deg | energy-label prediction 67.66 | trapped orbit vanishes at 53.1
+    start  90.0: simulated  63.9 +- 0.6 deg | energy-label prediction 65.11 | trapped orbit vanishes at 53.1
+    start  95.0: simulated  62.2 +- 0.7 deg | energy-label prediction 63.31 | trapped orbit vanishes at 53.1
+    start 100.0: simulated  60.9 +- 0.5 deg | energy-label prediction 61.98 | trapped orbit vanishes at 53.1
+    start 110.0: simulated  58.7 +- 1.0 deg | energy-label prediction 60.13 | trapped orbit vanishes at 53.1
+    start 120.0: simulated  57.8 +- 0.6 deg | energy-label prediction 58.94 | trapped orbit vanishes at 53.1
+(4) start scan at Q = 48000 (offset_startscan_runs.csv, 8 slow phases) vs energy-label prediction:
+    start  78.0: simulated  73.94 +- 0.07 deg | prediction  74.13 (prediction - sim +0.19)
+    start  80.0: simulated  71.51 +- 0.05 deg | prediction  71.67 (prediction - sim +0.16)
+    start  85.0: simulated  67.45 +- 0.06 deg | prediction  67.66 (prediction - sim +0.22)
+    start  90.0: simulated  64.84 +- 0.05 deg | prediction  65.11 (prediction - sim +0.27)
+    start  95.0: simulated  63.02 +- 0.06 deg | prediction  63.31 (prediction - sim +0.29)
+    start 100.0: simulated  61.65 +- 0.08 deg | prediction  61.98 (prediction - sim +0.33)
+    start 110.0: simulated  59.78 +- 0.08 deg | prediction  60.13 (prediction - sim +0.35)
+    start 120.0: simulated  58.58 +- 0.08 deg | prediction  58.94 (prediction - sim +0.36)
+fig5 done
+===== fig5_trapped_orbit.py finished in 40 s =====
+
+===== fig6_adiabatic_breakdown.py =====
+start = 1.186 theta_c(k); p = w0^2/(kappa Q) = 1/(k Q); 8 slow phases per (k, Q)
+slow period P0 of the undamped start orbit (s): k=0.01: 83.8, k=0.025: 32.9, k=0.05: 16.3, k=0.075: 10.7, k=0.1: 7.9
+
+(1) error in DEGREES: simulated theta_E@50 - energy-label prediction (Lambda = E/(8 kappa)), mean +- sd over the 8 phases
+   k     theta_c  start   pred  | Q=  100 Q=  150 Q=  220 Q=  300 Q=  450 Q=  600 Q= 1000 Q= 1500 Q= 3000 Q= 6000
+ 0.010    32.69  38.77  27.44 |  -15.9±2.5  -12.2±2.8   -9.3±3.0   -7.3±3.0   -5.8±3.1   -5.6±2.6   -3.3±2.0   -2.8±1.6   -1.6±1.0   -0.8±0.5
+ 0.025    52.38  62.12  44.29 |  -14.0±5.2  -10.3±5.3   -8.9±4.5   -8.8±4.1   -5.1±2.8   -4.9±3.0   -4.1±2.9   -2.9±2.0   -1.6±1.0   -0.8±0.5
+ 0.050    75.88  90.00  65.11 |  -13.6±6.7  -12.9±6.1   -8.7±6.0   -9.1±5.8   -4.9±2.4   -3.7±1.9   -2.5±1.6   -1.8±1.0   -1.4±0.7   -0.8±0.4
+ 0.075    95.50 113.27  83.57 |  -18.1±9.3  -12.6±8.6   -8.8±5.0   -7.7±3.7   -5.1±2.9   -4.8±3.3   -3.0±1.5   -1.9±0.9   -1.4±0.6   -0.8±0.3
+ 0.100   113.81 134.98 102.43 |  -17.1±9.2  -13.0±6.9  -10.5±6.3   -8.6±5.1   -7.4±4.9   -5.0±2.4   -2.5±1.7   -1.7±1.0   -1.6±0.7   -0.7±0.3
+
+(2) error in ENERGY (%): 100 ln(E_sim/E_pred), mean +- sd over the 8 phases
+ 0.010                       | -176.4±44.9 -120.4±37.9  -84.5±33.7  -63.9±31.3  -49.1±30.6  -46.5±24.3  -26.0±16.7  -21.4±13.5  -11.6± 7.4   -6.0± 3.8
+ 0.025                       |  -76.8±34.8  -53.5±32.4  -44.9±26.7  -44.0±22.6  -23.9±14.3  -23.2±15.0  -19.2±14.7  -13.2± 9.5   -6.9± 4.4   -3.6± 2.1
+ 0.050                       |  -44.5±25.8  -41.6±23.1  -27.3±20.9  -28.5±20.3  -14.2± 7.3  -10.5± 5.8   -7.2± 4.7   -5.1± 2.9   -3.9± 1.9   -2.3± 1.2
+ 0.075                       |  -44.0±26.7  -29.5±23.2  -19.0±11.9  -16.5± 8.3  -10.6± 6.4  -10.0± 7.4   -6.0± 3.1   -3.8± 1.8   -2.8± 1.3   -1.7± 0.7
+ 0.100                       |  -29.5±18.4  -21.2±12.7  -16.8±11.2  -13.4± 8.6  -11.4± 8.2   -7.4± 3.7   -3.7± 2.6   -2.4± 1.4   -2.2± 1.0   -1.0± 0.4
+
+   p for each cell:
+ 0.010  p =  1.0000  0.6667  0.4545  0.3333  0.2222  0.1667  0.1000  0.0667  0.0333  0.0167
+ 0.025  p =  0.4000  0.2667  0.1818  0.1333  0.0889  0.0667  0.0400  0.0267  0.0133  0.0067
+ 0.050  p =  0.2000  0.1333  0.0909  0.0667  0.0444  0.0333  0.0200  0.0133  0.0067  0.0033
+ 0.075  p =  0.1333  0.0889  0.0606  0.0444  0.0296  0.0222  0.0133  0.0089  0.0044  0.0022
+ 0.100  p =  0.1000  0.0667  0.0455  0.0333  0.0222  0.0167  0.0100  0.0067  0.0033  0.0017
+
+COLLAPSE TEST: one smooth curve through all 50 (k, Q) points; R^2 = variance explained (1 = perfect collapse)
+   energy error  mean over phases : R^2 vs p = 0.975   vs Q = 0.456
+   energy error  phase scatter sd : R^2 vs p = 0.966   vs Q = 0.619
+   degree error  mean over phases : R^2 vs p = 0.595   vs Q = 0.968
+   degree error  phase scatter sd : R^2 vs p = 0.519   vs Q = 0.749
+
+Breakdown: smallest p at which the mean energy error is more than 5 % below its Q = 6000 value
+   k = 0.010: p_break = 0.0333  (Q = 3000)
+   k = 0.025: p_break = 0.0267  (Q = 1500)
+   k = 0.050: p_break = 0.0333  (Q = 600)
+   k = 0.075: p_break = 0.0222  (Q = 600)
+   k = 0.100: p_break = 0.0167  (Q = 600)
+Phase scatter vs p (all couplings, log-log fit): sd(%) = 93 x p^0.76
+Slow-damping limit (Q = 6000) error by coupling (sim - energy label): k=0.01: -0.82 deg (-6.0 %), k=0.025: -0.83 deg (-3.6 %), k=0.05: -0.83 deg (-2.3 %), k=0.075: -0.85 deg (-1.7 %), k=0.1: -0.72 deg (-1.0 %)
+Reference only, OLD calibrated prediction at Q = 6000 (sim - pred): k=0.01: -0.7 deg, k=0.025: -0.2 deg, k=0.05: +1.1 deg, k=0.075: +3.3 deg, k=0.1: +6.9 deg
+figS3 done
+===== fig6_adiabatic_breakdown.py finished in 37 s =====
+
+===== fig7_release_phase.py =====
+kappa = 0.05 w0^2, start 90.0 deg, 64 values of Q in 3000..6000
+release theta_E@50: mean 64.13 deg, sd 0.54, range 62.78..64.79
+last trapped hump theta_E: range 64.68..66.95 deg
+sharp common crossing energy exists: False  (largest release 64.79 vs smallest last-trapped hump 64.68; overlap misses by 0.11 deg)
+   -> crossing angle theta_x = 64.73 deg (adiabatic theory, energy label: 65.11 deg; old calibrated: 63.17 deg)
+energy lost per slow cycle near the crossing: 1.47 +- 0.27 deg  -> waiting picture predicts sd = 0.42 deg (measured 0.54)
+release angle vs slow phase xi (computed without using the release): Pearson r = 0.945 (p = 7.9e-32), Spearman = 0.970; slope 1.25 deg per cycle
+xi range -0.03..1.41 (expected 0..~1)
+figS4 done
+===== fig7_release_phase.py finished in 12 s =====
+
+===== chaos_layer_probe.py =====
+A. Sensitivity of the half-transfer time T50 to start-angle changes of j x 1e-9 deg (j = -4..4)
+   kappa   delta(deg)   T50 values (s)                                        spread (s)
+   0.05      3e-06       56.0    56.0    56.0    56.0    56.0    56.0    56.0    56.0    56.0           0
+   0.05      3e-05       49.2    49.2    49.2    49.2    49.2    49.2    49.2    49.2    49.2     0.00502
+   0.05      1e-03       38.6    38.6    38.6    38.6    38.6    38.6    38.6    38.6    38.6           0
+   0.10      3e-06        nan   360.8   259.1   258.5   260.4   691.8   457.1   507.3   835.1         577  (some > 3000 s)
+   0.10      3e-05     2951.3   352.5  1605.1   549.4  1671.6   261.9   217.7   214.4   358.0    2.74e+03
+   0.10      1e-03       19.0    19.0    19.0    19.0    19.0    19.0    19.0    19.0    19.0           0
+
+B. Finite-time Lyapunov exponent (separation renormalised to 1e-9 every 2 s), units 1/s
+   k=0.10, theta_c - 3e-6 (irregular zone)      : t=100 s 0.1021 | 500 s 0.0519 | 1000 s 0.0506 | 2000 s 0.0393
+   k=0.10, theta_c - 1e-3 (regular swap times)  : t=100 s 0.0881 | 500 s 0.0261 | 1000 s 0.0094 | 2000 s 0.0093
+   k=0.10, 100 deg (normal exchange)            : t=100 s 0.0431 | 500 s 0.0116 | 1000 s 0.0065 | 2000 s 0.0036
+   k=0.10, 135 deg (deeply trapped)             : t=100 s 0.0479 | 500 s 0.0135 | 1000 s 0.0075 | 2000 s 0.0039
+   k=0.05, theta_c - 3e-6                       : t=100 s 0.1539 | 500 s 0.0376 | 1000 s 0.0413 | 2000 s 0.0376
+   (for scale: slow exchange rate kappa/w0 = 0.313 1/s at k = 0.10)
+
+C. 'Transfers >= 50 % within 8 linear swap times?' for 201 starts in theta_c +- 2e-4 deg
+   k = 0.05: answer flips 1 times; transfers for 100 of 201 starts (0 of them ABOVE the quoted theta_c)
+   k = 0.10: answer flips 9 times; transfers for 61 of 201 starts (0 of them ABOVE the quoted theta_c)
+figS2 done
+===== chaos_layer_probe.py finished in 43 s =====
+
+===== bessel_slowflow_test.py =====
+SELF-TEST of the area routine on the cubic theory (Lambda0 = 2.645):
+   orbit area = 0.5144 (paper 0.514), release Lambda = 1.4511 (paper 1.451)
+
+CUBIC LIMIT CHECK: small-amplitude Bessel threshold -> sqrt(32 k)
+   k = 0.001: Bessel threshold 10.256 deg, sqrt(32k) = 10.249 deg
+   k = 0.005: Bessel threshold 22.995 deg, sqrt(32k) = 22.918 deg
+Bessel threshold (uncalibrated) vs simulated theta_c:
+   k = 0.025: 52.14 deg (sim 52.38)
+   k = 0.05: 75.13 deg (sim 75.88)
+   k = 0.1: 110.90 deg (sim 113.81)
+
+(1) start = 1.186 theta_c, slow-damping limit: simulation = mean over the 8 slow phases at Q = 6000
+    (data/adiabatic_breakdown_runs.csv, written by fig6_adiabatic_breakdown.py)
+   k      start    sim(Q=6000)  calibrated cubic   Bessel (uncal.)   Bessel - sim   cubic - sim
+   0.010    38.77      26.6          27.3             27.2           +0.6          +0.7
+   0.025    62.12      43.5          43.7             43.4           -0.0          +0.2
+   0.050    90.00      64.3          63.2             62.3           -2.0          -1.1
+   0.075   113.27      82.7          79.4             77.5           -5.2          -3.3
+   0.100   134.98     101.7          94.8             91.0          -10.8          -6.9
+
+(2) k = 0.05: release vs start angle (simulation = mean over 8 Q of data/release_vs_start.csv)
+   start   sim     calibrated cubic (cal - sim)   Bessel (Bessel - sim)
+      78   73.27    71.77 (-1.50)             70.12 (-3.14)
+      80   71.31    69.43 (-1.88)             68.07 (-3.24)
+      85   66.60    65.61 (-0.99)             64.58 (-2.02)
+      90   63.92    63.17 (-0.75)             62.30 (-1.62)
+      95   62.23    61.45 (-0.78)             60.67 (-1.55)
+     100   60.90    60.17 (-0.74)             59.45 (-1.46)
+     110   58.69    58.40 (-0.28)             57.74 (-0.95)
+     120   57.76    57.27 (-0.49)             56.62 (-1.14)
+   Bessel is 0.9 .. 3.2 deg BELOW the simulation; calibrated cubic 0.3 .. 1.9 deg below.
+
+VERDICT: the first-harmonic Bessel slow flow does NOT remove the offset; it is further from
+the simulation than the calibrated cubic theory at every coupling >= 0.05 and for every start angle.
+wrote data/bessel_slowflow_test.txt and .csv
+===== bessel_slowflow_test.py finished in 49 s =====
+
+===== strong_coupling_limit.py =====
+Coupling at which theta_c reaches 180 deg (no trapping from rest above it):
+  (a) cubic estimate sqrt(32k) = 180 deg          : k = 0.3084
+  (b) rescaled M&R Eq. (14) (Bessel, eps = k/2)   : k = 0.2022
+  (c) full equations (RK4, 8 linear swap times, cutoff 50 %), starts 150.0 ... 179.9 deg in 0.1-deg steps:
+   k       lowest trapped start   trapped starts   rescaled M&R(14)   cubic sqrt(32k)
+   0.140      150.0              300/300            136.8             121.3
+   0.145      150.0              296/300            140.1             123.4
+   0.150      153.4              261/300            143.3             125.5
+   0.155      157.6              179/300            146.6             127.6
+   0.160      162.7              104/300            149.9             129.6
+   0.165      168.3               51/300            153.3             131.7
+   0.170      174.5               16/300            156.6             133.6
+   0.175      none                 0/300            160.1             135.6
+   0.180      none                 0/300            163.6             137.5
+   0.185      none                 0/300            167.1             139.4
+   0.190      none                 0/300            170.8             141.3
+   0.195      none                 0/300            174.5             143.1
+   0.200      none                 0/300            178.3             144.9
+   ('none' = no start up to 179.9 deg is trapped; 150.0 = trapped from 150 deg or below)
+
+VERDICT: the rescaled M&R criterion reaches 180 deg at k = 0.202 (the referee's 0.20 is right for that
+formula). The full equations stop trapping earlier: no start from rest is trapped for k >= 0.175
+(last trapped starts at k = 0.170, from 174.5 deg). Quote: no trapping from rest above kappa ~ 0.17 w0^2
+(simulation; 0.20 w0^2 from the rescaled criterion). Weak coupling (k << 1) is only marginal there.
+wrote data/strong_coupling_limit.txt and .csv
+===== strong_coupling_limit.py finished in 10 s =====
+
+===== release_formula.py =====
+Closed-form areas vs grid counting (adiabatic_theory.py, 1500 x 1500 cells):
+  lobe  Lambda = 1.10: closed form 0.07519   grid 0.07527
+  lobe  Lambda = 1.30: closed form 0.31907   grid 0.31912
+  lobe  Lambda = 1.45: closed form 0.51295   grid 0.51287
+  lobe  Lambda = 1.70: closed form 0.81818   grid 0.81818
+  lobe  Lambda = 2.00: closed form 1.14159   grid 1.14158
+  orbit Lambda0 = 2.100: closed form 0.94366   grid 0.94366
+  orbit Lambda0 = 2.645: closed form 0.51443   grid 0.51446
+  orbit Lambda0 = 3.500: closed form 0.27478   grid 0.27477
+  orbit Lambda0 = 5.290: closed form 0.11547   grid 0.11545
+SymPy checks:
+  S(1+eps) = 8*epsilon**(3/2)/3 - 16*epsilon**(5/2)/5 + 24*epsilon**(7/2)/7 + O(epsilon**4)
+  2(alpha - sin alpha) - S at Lambda = 1.37: 2.22e-16
+  dS/dLambda at Lambda = 2: 1
+  z-integral at Lambda = 1.45: 0.512951984720  closed form 0.512951984720
+  I0(k) = pi*k**2/4 + 3*pi*k**4/64 + 5*pi*k**6/256 + 175*pi*k**8/16384 + O(k**9)
+  inverse of alpha - sin(alpha) = x^3/6: [(1/60, 1/1400, 1/25200)]
+  self-check: S(2) = 1.141593 = I0(2) = 1.141593 = pi - 2 = 1.141593
+
+Release angle theta_E (deg), energy label Lambda = E/(8 kappa), kappa = 0.05 w0^2; sim = Q 48000, 8 slow phases
+ start  Lambda0 | grid    exact   calc    leading  thresh | sim (mean +- std) | exact-grid  calc-exact  lead-exact  1line-exact  sim-exact
+    78   2.096  |  74.13   74.13   74.11   64.30    73.80 |  73.94 +- 0.07    |  -0.000      -0.020       -9.83       -6.08      -0.19
+    80   2.188  |  71.67   71.67   71.66   63.71    70.77 |  71.51 +- 0.05    |  +0.000      -0.013       -7.96       -4.64      -0.16
+    85   2.420  |  67.66   67.66   67.66   62.44    65.06 |  67.45 +- 0.06    |  +0.001      -0.006       -5.22       -2.74      -0.22
+    90   2.654  |  65.11   65.11   65.11   61.41    60.83 |  64.84 +- 0.05    |  +0.000      -0.003       -3.70       -1.79      -0.27
+    95   2.890  |  63.31   63.31   63.31   60.55    57.57 |  63.02 +- 0.06    |  -0.001      -0.002       -2.76       -1.25      -0.29
+   100   3.125  |  61.98   61.98   61.98   59.85    55.09 |  61.65 +- 0.08    |  -0.000      -0.001       -2.13       -0.92      -0.33
+   110   3.585  |  60.13   60.13   60.13   58.76    51.98 |  59.78 +- 0.08    |  -0.000      -0.000       -1.37       -0.54      -0.35
+   120   4.024  |  58.94   58.94   58.94   57.97    50.79 |  58.58 +- 0.08    |  +0.000      -0.000       -0.96       -0.36      -0.36
+   150   5.093  |  57.17   57.17   57.17   56.70    53.27 |    nan +-  nan    |  +0.002      -0.000       -0.48       -0.16       +nan
+   180   5.617  |  56.63   56.63   56.63   56.27    56.48 |    nan +-  nan    |  +0.003      -0.000       -0.36       -0.12       +nan
+Lambda_r -> 1 (start -> infinity): theta_E -> 53.13 deg (lower bound = pitchfork E = 8 kappa)
+max |grid - exact| over the tabulated starts: 0.0030 deg
+Lambda0 = 20 (deep-start check): Lambda_r - 1 exact 0.0209, leading 0.0205
+
+max |calculator - exact| over starts 78-180 deg: 0.020 deg
+max |leading - exact|    over starts 78-180 deg: 9.83 deg
+max |one-liner - exact|  over starts 78-180 deg: 6.08 deg
+leading formula within 0.5 deg of exact for starts >= 148 deg
+leading formula within 1.0 deg of exact for starts >= 119 deg
+one-liner formula within 0.5 deg of exact for starts >= 112 deg
+one-liner formula within 1.0 deg of exact for starts >= 99 deg
+threshold formula within 0.5 deg of exact from threshold up to 78.4 deg (theta_c = 75.88)
+saved data/release_formula.csv, data/release_formula.txt, figures/figS5_release_formula.png
+===== release_formula.py finished in 5 s =====
+
+===== offset_theory.py =====
+running the high-Q simulations (about 12 min) ...
+CHECK 1  exact pitchfork (Lame band edge sin^2(a/2) = 2k, i.e. total energy 8k) vs Hill/Floquet (fig5/threshold_theory)
+   k=0.010: theta_E(E=8k) =  23.0739 deg   Hill:  23.0739 deg
+   k=0.025: theta_E(E=8k) =  36.8699 deg   Hill:  36.8699 deg
+   k=0.050: theta_E(E=8k) =  53.1301 deg   Hill:  53.1301 deg
+   k=0.075: theta_E(E=8k) =  66.4218 deg   Hill:  66.4218 deg
+   k=0.100: theta_E(E=8k) =  78.4630 deg   Hill:  78.4630 deg
+CHECK 2  K2 in the linear limit must give -k^2 J/(8 w^3) (exact normal-mode frequencies to O(k^2))
+   K2/J at J=1e-6: -2.904465e-04   expected -2.904465e-04
+CHECK 3  E(theta_c,sim)/(16k) for all 11 simulated couplings (Lambda = 2 <=> E = 16k):
+   k=0.0050  theta_c sim   23.0149  E/(16k) = 1.000003   theta_c from E=16k:   23.0149  diff -0.0000 deg
+   k=0.0075  theta_c sim   28.2475  E/(16k) = 0.999998   theta_c from E=16k:   28.2475  diff +0.0000 deg
+   k=0.0100  theta_c sim   32.6875  E/(16k) = 0.999993   theta_c from E=16k:   32.6876  diff +0.0001 deg
+   k=0.0150  theta_c sim   40.2089  E/(16k) = 0.999990   theta_c from E=16k:   40.2091  diff +0.0002 deg
+   k=0.0200  theta_c sim   46.6360  E/(16k) = 0.999983   theta_c from E=16k:   46.6364  diff +0.0004 deg
+   k=0.0250  theta_c sim   52.3775  E/(16k) = 0.999975   theta_c from E=16k:   52.3782  diff +0.0007 deg
+   k=0.0350  theta_c sim   62.5559  E/(16k) = 0.999961   theta_c from E=16k:   62.5573  diff +0.0014 deg
+   k=0.0500  theta_c sim   75.8837  E/(16k) = 0.999952   theta_c from E=16k:   75.8858  diff +0.0021 deg
+   k=0.0700  theta_c sim   91.7364  E/(16k) = 1.000021   theta_c from E=16k:   91.7351  diff -0.0012 deg
+   k=0.0750  theta_c sim   95.5026  E/(16k) = 1.000066   theta_c from E=16k:   95.4986  diff -0.0040 deg
+   k=0.1000  theta_c sim  113.8111  E/(16k) = 1.000629   theta_c from E=16k:  113.7593  diff -0.0518 deg
+
+TABLE  (deg; B in s)   sim = simulation;  each model: value (model - sim)
+ k=0.010  theta_c sim   32.69 | eq4   32.41 ( -0.8%)  E1   32.60 (-0.26%)  K2   32.65 (-0.13%)  E=16k   32.688 (+0.000%)
+           pitchfork thE Hill  23.07 | E1  23.07  K2  23.07  E=8k  23.07
+           B sim    nan | w0/k 31.928 ( +nan%)  E1 31.767 ( +nan%)  K2 31.687 ( +nan%)  w(16k)/k 31.604 ( +nan%)  exact Floquet 31.605 ( +nan%)
+           release sim Q=6000/12k/48k/192k:  26.63  26.91  27.26  27.37 | calibrated cubic  27.30 (+0.67 vs Q=6000)  E1  27.32 (-0.05 vs 192k)  K2  27.38 (+0.01)  energy-anchored  27.44 (+0.82 vs 6000, +0.07 vs 192k)
+ k=0.025  theta_c sim   52.38 | eq4   51.25 ( -2.2%)  E1   52.02 (-0.68%)  K2   52.20 (-0.35%)  E=16k   52.378 (+0.001%)
+           pitchfork thE Hill  36.87 | E1  36.87  K2  36.87  E=8k  36.87
+           B sim 12.429 | w0/k 12.771 ( +2.7%)  E1 12.608 ( +1.4%)  K2 12.528 ( +0.8%)  w(16k)/k 12.441 (+0.09%)  exact Floquet 12.443 (+0.11%)
+           release sim Q=6000/12k/48k/192k:  43.46  43.77  44.12  44.19 | calibrated cubic  43.68 (+0.23 vs Q=6000)  E1  43.78 (-0.41 vs 192k)  K2  44.01 (-0.18)  energy-anchored  44.29 (+0.83 vs 6000, +0.10 vs 192k)
+ k=0.050  theta_c sim   75.88 | eq4   72.47 ( -4.5%)  E1   74.74 (-1.51%)  K2   75.29 (-0.78%)  E=16k   75.886 (+0.003%)
+           pitchfork thE Hill  53.13 | E1  53.11  K2  53.12  E=8k  53.13
+           B sim  6.039 | w0/k  6.386 ( +5.7%)  E1  6.220 ( +3.0%)  K2  6.139 ( +1.7%)  w(16k)/k  6.044 (+0.08%)  exact Floquet  6.048 (+0.16%)
+           release sim Q=6000/12k/48k/192k:  64.28  64.59  64.84  64.92 | calibrated cubic  63.17 (-1.11 vs Q=6000)  E1  63.43 (-1.49 vs 192k)  K2  64.15 (-0.77)  energy-anchored  65.11 (+0.83 vs 6000, +0.19 vs 192k)
+ k=0.075  theta_c sim   95.50 | eq4   88.76 ( -7.1%)  E1   93.09 (-2.53%)  K2   94.21 (-1.36%)  E=16k   95.499 (-0.004%)
+           pitchfork thE Hill  66.42 | E1  66.38  K2  66.40  E=8k  66.42
+           B sim    nan | w0/k  4.257 ( +nan%)  E1  4.088 ( +nan%)  K2  4.007 ( +nan%)  w(16k)/k  3.902 ( +nan%)  exact Floquet  3.909 ( +nan%)
+           release sim Q=6000/12k/48k/192k:  82.72  82.93  83.19  83.26 | calibrated cubic  79.41 (-3.31 vs Q=6000)  E1  79.85 (-3.41 vs 192k)  K2  81.38 (-1.88)  energy-anchored  83.57 (+0.85 vs 6000, +0.31 vs 192k)
+ k=0.100  theta_c sim  113.81 | eq4  102.49 ( -9.9%)  E1  109.43 (-3.85%)  K2  111.36 (-2.16%)  E=16k  113.759 (-0.046%)
+           pitchfork thE Hill  78.46 | E1  78.38  K2  78.41  E=8k  78.46
+           B sim  2.989 | w0/k  3.193 ( +6.8%)  E1  3.022 ( +1.1%)  K2  2.939 ( -1.7%)  w(16k)/k  2.821 (-5.59%)  exact Floquet  2.833 (-5.21%)
+           release sim Q=6000/12k/48k/192k: 101.72 101.79 102.02 102.19 | calibrated cubic  94.77 (-6.94 vs Q=6000)  E1  95.20 (-6.99 vs 192k)  K2  98.05 (-4.14)  energy-anchored 102.44 (+0.72 vs 6000, +0.25 vs 192k)
+
+BOOKKEEPING TEST: the paper's calibrated prediction, but with Lambda = 2 E_tot/E_tot(theta_c) (spring energy included)
+   k=0.010:  27.44   minus sim(Q=6000) = +0.82   (paper version: +0.67)
+   k=0.025:  44.29   minus sim(Q=6000) = +0.83   (paper version: +0.23)
+   k=0.050:  65.11   minus sim(Q=6000) = +0.83   (paper version: -1.11)
+   k=0.075:  83.58   minus sim(Q=6000) = +0.85   (paper version: -3.31)
+   k=0.100: 102.51   minus sim(Q=6000) = +0.80   (paper version: -6.94)
+
+ROBUSTNESS OF THE SIMULATED B: refit T_max = A - B ln(delta) [+ C delta] over delta <= 3, 1, 0.3 deg
+   k=0.025: B between 12.354 and 12.438 s   (energy-anchored 12.441, exact Floquet 12.443)
+   k=0.050: B between 6.008 and 6.057 s   (energy-anchored 6.044, exact Floquet 6.048)
+   k=0.100: B between 3.038 and 3.489 s   (energy-anchored 2.821, exact Floquet 2.833)
+
+START SCAN k = 0.05, Q = 48000 (8 slow phases): sim mean +- sd | energy-anchored | calibrated cubic (paper)
+      78:  73.94 +- 0.07 |  74.13 (+0.19) |  71.77 (-2.17)
+      80:  71.51 +- 0.05 |  71.67 (+0.16) |  69.43 (-2.08)
+      85:  67.45 +- 0.06 |  67.66 (+0.22) |  65.61 (-1.84)
+      90:  64.84 +- 0.05 |  65.11 (+0.27) |  63.17 (-1.68)
+      95:  63.02 +- 0.06 |  63.31 (+0.29) |  61.45 (-1.57)
+     100:  61.65 +- 0.08 |  61.98 (+0.33) |  60.17 (-1.48)
+     110:  59.78 +- 0.08 |  60.13 (+0.35) |  58.40 (-1.37)
+     120:  58.58 +- 0.08 |  58.94 (+0.36) |  57.27 (-1.31)
+wrote data/offset_theory.csv, data/offset_theory.txt, figures/figS6_offset_theory.png
+===== offset_theory.py finished in 633 s =====
+
+===== check_draft_numbers.py =====
+w0 = 3.1321 1/s, T0 = 2.0061 s, w2-w1 = 0.1529 1/s, T_lin = 20.550 s
+Q for gamma = 0.001: 3132; energy left after 10 s: 99.00 %
+k=0.0050: theta_c =   23.015; eq.(4) sqrt(32k) =   22.92 ( 0.4 % low); eq.(10) =   22.89 ( 0.5 % low)
+k=0.0075: theta_c =   28.247; eq.(4) sqrt(32k) =   28.07 ( 0.6 % low); eq.(10) =   28.02 ( 0.8 % low)
+k=0.0100: theta_c =   32.688; eq.(4) sqrt(32k) =   32.41 ( 0.8 % low); eq.(10) =   32.33 ( 1.1 % low)
+k=0.0150: theta_c =   40.209; eq.(4) sqrt(32k) =   39.70 ( 1.3 % low); eq.(10) =   39.55 ( 1.6 % low)
+k=0.0200: theta_c =   46.636; eq.(4) sqrt(32k) =   45.84 ( 1.7 % low); eq.(10) =   45.61 ( 2.2 % low)
+k=0.0250: theta_c =   52.378; eq.(4) sqrt(32k) =   51.25 ( 2.2 % low); eq.(10) =   50.93 ( 2.8 % low)
+k=0.0350: theta_c =   62.556; eq.(4) sqrt(32k) =   60.64 ( 3.1 % low); eq.(10) =   60.12 ( 3.9 % low)
+k=0.0500: theta_c =   75.884; eq.(4) sqrt(32k) =   72.47 ( 4.5 % low); eq.(10) =   71.61 ( 5.6 % low)
+k=0.0700: theta_c =   91.736; eq.(4) sqrt(32k) =   85.75 ( 6.5 % low); eq.(10) =   84.34 ( 8.1 % low)
+k=0.0750: theta_c =   95.503; eq.(4) sqrt(32k) =   88.76 ( 7.1 % low); eq.(10) =   87.20 ( 8.7 % low)
+k=0.1000: theta_c =  113.811; eq.(4) sqrt(32k) =  102.49 ( 9.9 % low); eq.(10) =  100.13 (12.0 % low)
+slowing k=0.025: B = 12.43 s, w0/kappa = 12.77 s, ratio 0.973, 1/(w2-w1) = 12.93 s, B/T_lin = 0.306 = 3.9 % below 1/pi, R2 = 0.99996
+slowing k=0.05: B = 6.04 s, w0/kappa = 6.39 s, ratio 0.946, 1/(w2-w1) = 6.54 s, B/T_lin = 0.294 = 7.7 % below 1/pi, R2 = 0.99980
+slowing k=0.1: B = 2.99 s, w0/kappa = 3.19 s, ratio 0.936, 1/(w2-w1) = 3.35 s, B/T_lin = 0.284 = 10.7 % below 1/pi, R2 = 0.99493
+B x ln 10 at k=0.05: 13.9 s
+start  78.0: sim  73.27 +- 0.46 | calibrated  71.77 (sim higher by 1.50) | pure  65.05 (sim higher by 8.21)
+start  80.0: sim  71.31 +- 0.12 | calibrated  69.43 (sim higher by 1.88) | pure  63.61 (sim higher by 7.70)
+start  85.0: sim  66.60 +- 0.60 | calibrated  65.61 (sim higher by 0.99) | pure  60.98 (sim higher by 5.62)
+start  90.0: sim  63.92 +- 0.62 | calibrated  63.17 (sim higher by 0.75) | pure  59.17 (sim higher by 4.75)
+start  95.0: sim  62.23 +- 0.74 | calibrated  61.45 (sim higher by 0.78) | pure  57.85 (sim higher by 4.38)
+start 100.0: sim  60.90 +- 0.49 | calibrated  60.17 (sim higher by 0.74) | pure  56.84 (sim higher by 4.06)
+start 110.0: sim  58.69 +- 0.97 | calibrated  58.41 (sim higher by 0.28) | pure  55.41 (sim higher by 3.27)
+start 120.0: sim  57.76 +- 0.63 | calibrated  57.27 (sim higher by 0.49) | pure  54.46 (sim higher by 3.30)
+calibrated theory: sim higher by 0.28 .. 1.88 deg; pure cubic: 3.27 .. 8.21 deg
+calibrated prediction for a 150 deg start: Lambda0 = 4.94, release at theta_E = 55.6 deg
+calibrated prediction for a 180 deg start: Lambda0 = 5.29, release at theta_E = 55.2 deg
+calibrated theory's own limit (Lambda = 1): 51.54 deg
+number of couplings in threshold_vs_coupling.csv (Figure 2): 11
+k=0.05: rescaled M&R (14) 75.13 deg (1.0 % below sim); Kovaleva (4.3) 71.31 deg (6.0 % below)
+k=0.1: rescaled M&R (14) 110.90 deg (2.6 % below sim); Kovaleva (4.3) 99.29 deg (12.8 % below)
+bessel_slowflow_test.txt: 0.100   134.98     101.7          94.8             91.0          -10.8          -6.9 | Bessel is 0.9 .. 3.2 deg BELOW the simulation; calibrated cubic 0.3 .. 1.9 deg below.
+strong_coupling_limit.txt: (b) rescaled M&R Eq. (14) (Bessel, eps = k/2)   : k = 0.2022 | formula). The full equations stop trapping earlier: no start from rest is trapped for k >= 0.175
+---- pass 5 (draft v3) ----
+90 deg start, k=0.05: E0 = 1.06169 w0^2 (spring share 5.8 %), Lambda0 = 2.6542, I0 = 0.51023, alpha_r = 1.17955, Lambda_r = 1.4479, E_r = 8k Lambda_r = 0.5791 w0^2, theta_E = 65.11 deg
+180 deg start: release 56.63 deg; lower bound (E = 8k) 53.13 deg
+eq. (10): theta_c(0.05) = 75.886 deg; max |error| over 11 couplings 0.046 %; check (1-cos)+k th^2/2 at 75.886: 0.7561 + 0.0439
+eq. (11) k=0.025: w/w0 = 0.9742, B = 12.441 s (w0/kappa = 12.771 s)
+eq. (11) k=0.05: w/w0 = 0.9465, B = 6.044 s (w0/kappa = 6.386 s)
+eq. (11) k=0.1: w/w0 = 0.8837, B = 2.821 s (w0/kappa = 3.193 s)
+start  78.0: Q=48000 sim  73.94 +- 0.07 | energy-label prediction  74.13 (+0.19)
+start  80.0: Q=48000 sim  71.51 +- 0.05 | energy-label prediction  71.67 (+0.16)
+start  85.0: Q=48000 sim  67.45 +- 0.06 | energy-label prediction  67.66 (+0.22)
+start  90.0: Q=48000 sim  64.84 +- 0.05 | energy-label prediction  65.11 (+0.27)
+start  95.0: Q=48000 sim  63.02 +- 0.06 | energy-label prediction  63.31 (+0.29)
+start 100.0: Q=48000 sim  61.65 +- 0.08 | energy-label prediction  61.98 (+0.33)
+start 110.0: Q=48000 sim  59.78 +- 0.08 | energy-label prediction  60.13 (+0.35)
+start 120.0: Q=48000 sim  58.58 +- 0.08 | energy-label prediction  58.94 (+0.36)
+start scan, prediction - sim: +0.16 .. +0.36 deg
+high Q (1.92e5), prediction - sim: k=0.010: +0.07, k=0.025: +0.10, k=0.050: +0.19, k=0.075: +0.31, k=0.100: +0.25
+spring share of the start energy, start 1.186 theta_c, k=0.01: 1.0 %
+spring share of the start energy, start 1.186 theta_c, k=0.1: 14.0 %
+figS3 (energy label): energy error  mean over phases : R^2 vs p = 0.975   vs Q = 0.456 | energy error  phase scatter sd : R^2 vs p = 0.966   vs Q = 0.619 | degree error  mean over phases : R^2 vs p = 0.595   vs Q = 0.968 | degree error  phase scatter sd : R^2 vs p = 0.519   vs Q = 0.749 | k = 0.010: p_break = 0.0333  (Q = 3000) | k = 0.025: p_break = 0.0267  (Q = 1500) | k = 0.050: p_break = 0.0333  (Q = 600) | k = 0.075: p_break = 0.0222  (Q = 600) | k = 0.100: p_break = 0.0167  (Q = 600)
+===== check_draft_numbers.py finished in 1 s =====
+
+All done. Numbers: ../data/*.txt and *.csv; figures: ../figures/*.png
+EXIT=0
