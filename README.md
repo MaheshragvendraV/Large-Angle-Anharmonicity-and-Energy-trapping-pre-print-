@@ -5,7 +5,7 @@ Poster presented at **NUPC 2026, IISER Tirupati** (9–11 Dec 2026).
 📄 **Poster (A0 PDF):** [`poster/Pendulum_Poster_NUPC_A0.pdf`](poster/Pendulum_Poster_NUPC_A0.pdf)
 💻 **Simulation code:** [pendulum-anharmonicity_updated](https://github.com/MaheshragvendraV/pendulum-anharmonicity_updated)
 
-> A preprint that extends this work is in progress.
+> A preprint that extends this work is in progress: **Energy self-trapping in two coupled pendulums: threshold, critical slowing, and hysteretic release under weak damping** (draft v4, Dec 2026). PDF: [`preprint/Energy_self-trapping_preprint_v4.pdf`](preprint/Energy_self-trapping_preprint_v4.pdf). All its results are in the [Preprint results](#preprint-results) section below.
 
 ## In short
 
@@ -88,7 +88,96 @@ Threshold θc = the starting angle at which the largest share of energy ever rea
 
 ![Energy self-trapping: transfer collapses above a threshold, and the threshold vs coupling](figures/energy_trapping.png)
 
-### Limitations
+## Preprint results
+
+From the preprint draft v4 (Dec 2026, not yet on arXiv). Model: θ̈ᵢ = −ω₀² sin θᵢ − κ(θᵢ − θⱼ) − γθ̇ᵢ, with L = 1 m, g = 9.81 m/s², ω₀ = 3.132 s⁻¹, T₀ = 2.006 s. Pendulum 1 starts from rest at θ₀, pendulum 2 at rest at 0.
+
+### A. Solver validation
+
+| Check | Result |
+|---|---|
+| RK4 period vs exact AGM period (2000 steps/period) | ~10⁻¹² for θ₀ ≤ 120°, 1.6 × 10⁻¹⁰ at 179° |
+| Error drop when step is halved | 16.1–16.4× (fourth order) |
+| FFT harmonics vs exact Fourier series | relative 4.7 × 10⁻⁹ |
+| Euler, 90°, 1000 steps/T₀ | +27% energy in 10 periods |
+| RK4, 100 steps/T₀ | −5 × 10⁻⁶ energy over 100 periods |
+| Coupled runs, production step (T₀/400) | energy drift < 10⁻⁸ over 300 s |
+| RK4 vs DOP853 (tol 10⁻¹²) | agree to 2 × 10⁻⁷ rad over 164 s |
+| Halving step to T₀/800 | θc unchanged to 10⁻⁴ degrees |
+
+### B. Single pendulum
+
+- T/T₀ = 1.002, 1.017, 1.073, 1.180, 1.373, 2.008, 3.901 at 10°, 30°, 60°, 90°, 120°, 160°, 179°.
+- Series T/T₀ = 1 + θ₀²/16 + 11θ₀⁴/3072 fails above ~120°; near the top T/T₀ ≃ (2/π) ln[8/(π − θ₀)].
+- Only odd harmonics; a₃/a₁ = 1.5% at 90°.
+
+### C. Threshold (κ = 0.05 ω₀²)
+
+- Linear swap time t_swap = π/Δω = **20.55 s**; at 5° the simulation transfers **99.94%** at **20.57 s**.
+- Maximum transfer M: **99.9%** at 75°, **30.1%** at 80°, **17.5%** at 90°, **6.9%** at 120°.
+- **θc = 75.8837°**. Any cutoff between 47% and 99% gives the same θc to within 1°.
+- Cubic estimate θc ≃ √(32κ)/ω₀-type forms give 72.47° and 71.61°.
+
+### D. Threshold vs coupling: four predictions
+
+| κ/ω₀² | simulation | cubic, Eq. 4 | energy–action, Eq. 5 | Manevitch–Romeo, Eq. 6 | energy rule, Eq. 7 |
+|---|---|---|---|---|---|
+| 0.0050 | 23.01° | 22.89 (−0.5%) | 22.99 (−0.13%) | 23.00 (−0.09%) | 23.01 (< 0.001%) |
+| 0.0075 | 28.25° | 28.02 (−0.8%) | 28.19 (−0.19%) | 28.21 (−0.13%) | 28.25 (< 0.001%) |
+| 0.0100 | 32.69° | 32.33 (−1.1%) | 32.60 (−0.26%) | 32.63 (−0.17%) | 32.69 (< 0.001%) |
+| 0.0150 | 40.21° | 39.55 (−1.6%) | 40.05 (−0.40%) | 40.10 (−0.26%) | 40.21 (< 0.001%) |
+| 0.0200 | 46.64° | 45.61 (−2.2%) | 46.39 (−0.54%) | 46.47 (−0.36%) | 46.64 (+0.001%) |
+| 0.0250 | 52.38° | 50.93 (−2.8%) | 52.02 (−0.68%) | 52.14 (−0.45%) | 52.38 (+0.001%) |
+| 0.0350 | 62.56° | 60.12 (−3.9%) | 61.93 (−0.99%) | 62.15 (−0.66%) | 62.56 (+0.002%) |
+| 0.0500 | 75.88° | 71.61 (−5.6%) | 74.74 (−1.51%) | 75.13 (−0.99%) | 75.89 (+0.003%) |
+| 0.0700 | 91.74° | 84.34 (−8.1%) | 89.62 (−2.31%) | 90.34 (−1.52%) | 91.74 (−0.001%) |
+| 0.1000 | 113.81° | 100.13 (−12.0%) | 109.43 (−3.85%) | 110.90 (−2.56%) | 113.76 (−0.046%) |
+
+- **Energy rule (empirical, no fitted parameter):** ω₀²(1 − cos θc) + ½κθc² = 16κ. Within 0.003% for κ ≤ 0.07 ω₀², 0.05% at κ = 0.1 ω₀². It predicts trapping from rest up to κ = 0.181 ω₀²; the simulation finds none for κ ≥ 0.175 ω₀².
+- Kovaleva et al. criterion (for a 1 − cos spring law) gives 71.3° at κ = 0.05 ω₀².
+
+![Threshold vs coupling: simulation and four predictions](figures/threshold_predictions.png)
+
+### E. Critical slowing (κ = 0.05 ω₀², θc = 75.8837°)
+
+Over 0.002° ≤ |θ₀ − θc| ≤ 1°:
+
+| Side | Fit | Max residual |
+|---|---|---|
+| Below θc (time to full transfer) | t = 33.73 − 5.986 ln|θ₀ − θc| s | 0.09 s |
+| Above θc (time of closest approach) | t = 17.46 − 2.995 ln|θ₀ − θc| s | 0.33 s |
+
+- Slope ratio **1.999** (saddle prediction: 2).
+- Measured saddle rate λ = 1/5.986 = **0.167 s⁻¹ = 1.067 κ/ω₀** (1.093 Δω). Cubic dimer: κ/ω₀ (6% low). Averaged Hamiltonian with exact pendulum motion: 1.027 κ/ω₀ (4% low).
+- **Floquet exponent** of the in-phase orbit at threshold energy: λ = 0.1653 s⁻¹ = 1.056 κ/ω₀ (slope 6.05 s); leading-order λ = κ/ω gives slope 6.04 s. Both within 1% of the measured 5.986 s.
+- Just above θc the max share tends to 50%: 39.8% at 1° above, 49.5% at 0.002° above.
+
+### F. Hysteretic release under weak damping
+
+- Quality factors Q = ω₀/γ from 157 to 15 660.
+- Example (θ₀ = 90°, γ = 10⁻³ s⁻¹): release at **t = 650 s**, N_r/N_c = **0.73**, equivalent to a single pendulum at **63.8°**, well below θc = 75.9°. With 40% / 50% / 60% cutoffs the energy-equivalent release angle is 66.8° / 64.5° / 64.1°.
+- Trapped energy is released only after the total action falls to **55–87%** of the action needed to trap from rest.
+
+Release action in the adiabatic regime (γ = 2 × 10⁻⁴ s⁻¹, Q = 15 660) vs the closed-form separatrix-area criterion:
+
+| κ/ω₀² | θ₀ | Λ₀ | N_r/N_c (sim.) | area criterion | deviation | θ_eq |
+|---|---|---|---|---|---|---|
+| 0.05 | 80° | 2.20 | 0.868 | 0.852 | +1.9% | 70.2° |
+| 0.05 | 85° | 2.45 | 0.787 | 0.768 | +2.6% | 66.6° |
+| 0.05 | 90° | 2.70 | 0.735 | 0.716 | +2.7% | 64.2° |
+| 0.05 | 100° | 3.23 | 0.668 | 0.653 | +2.2% | 61.0° |
+| 0.05 | 110° | 3.76 | 0.620 | 0.618 | +0.4% | 58.6° |
+| 0.05 | 120° | 4.29 | 0.605 | 0.595 | +1.7% | 57.8° |
+| 0.02 | 51.3° | 2.40 | 0.774 | 0.780 | −0.7% | 40.9° |
+| 0.02 | 58.3° | 3.06 | 0.673 | 0.669 | +0.5% | 38.0° |
+| 0.02 | 70.0° | 4.30 | 0.570 | 0.594 | −4.0% | 34.9° |
+| 0.02 | 83.9° | 5.98 | 0.549 | 0.557 | −1.4% | 34.3° |
+
+- In the adiabatic limit (ε = γ/Δω ≈ 10⁻³) release follows the Itin–Watanabe area criterion within **3%** up to Λ₀ ≈ 4.3 (κ = 0.05 ω₀²) and within **4%** up to Λ₀ = 6.0 (κ = 0.02 ω₀²). Uncalibrated area-rule error ≈ 0.8°.
+- Release scatter (16-run ensembles): standard deviation consistent with **0.45 ε ln(1/ε)** (a power law near ε^0.8 can't be excluded). Mean deviation goes from **+0.014** (ε = 0.0013) to **−0.083** (ε = 0.033), roughly −3ε.
+- Scaling holds up to ε ≈ 0.033; at **ε ≈ 0.065** and above the area criterion no longer describes the release.
+
+## Poster limitations
 
 - No friction: air drag and pivot friction are ignored.
 - Ideal pendulum: point mass on a rigid, massless rod.
