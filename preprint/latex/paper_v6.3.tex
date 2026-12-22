@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\wz}{\omega_0}
+\newcommand{\degr}{^\circ}
+
+\title{Energy self-trapping in two coupled pendulums:\\ threshold, critical slowing,\\ and hysteretic release under weak damping}
+\author{Maheshragavendra V\\[2pt]
+\small Department of Applied Science, PSG College of Technology, Coimbatore 641004, India\\
+\small \texttt{26s025@psgtech.ac.in}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Two identical pendulums joined by a weak spring swap their energy completely when the swing is small. Above a critical angle the energy stays in the pendulum that was started. We study this self-trapping with a fourth-order Runge--Kutta solver, checked against the exact pendulum period, and report three results. First, the threshold is a sharp cliff ($75.88\degr$ at coupling $\kappa = 0.05\,\wz^2$). The usual small-angle estimate is up to 12\% too low, but a simple energy rule, anchored at the exactly known instability of the in-phase swing, gives all ten simulated thresholds to within 0.05\%. Second, near the threshold the exchange time grows logarithmically. The slopes on the two sides are in the ratio 1.98, close to the value 2 expected for motion near a saddle, and the rate agrees to 1\% with the Floquet exponent of the in-phase swing. Third, with weak damping the trapped energy is released only well below the threshold (near $64\degr$ after a start at $90\degr$), so the transition is hysteretic. For slow damping the release point agrees with the separatrix-area criterion of Itin and Watanabe to within 3.2\%. These effects are known in principle. We give a careful, checkable test of them in the pendulum, using only undergraduate tools.
+\end{abstract}
+
+\section{Introduction}
+The pendulum equation $\ddot\theta + \wz^2\sin\theta = 0$ is the simplest nonlinear oscillator. Its key nonlinear property is that the period depends on the amplitude: a large swing is slower than the small-angle period $T_0 = 2\pi\sqrt{L/g}$~\cite{Baker2005,Lima2006}. The same equation describes the phase across a Josephson junction, so what we learn here carries over to other systems.
+
+When two pendulums are weakly coupled, this amplitude-dependent frequency competes with the coupling. For small swings the two normal modes beat, and energy passes back and forth completely. For large swings the excited pendulum slows down, goes out of tune with its partner, and the energy stays where it started. This is called self-trapping. It was first analysed for the nonlinear dimer~\cite{Eilbeck1985,Kenkre1986} and later seen as macroscopic quantum self-trapping in Bose--Einstein condensates in a double well~\cite{Smerzi1997,Raghavan1999,Albiez2005}. For coupled pendulums, Manevitch and co-workers derived explicit trapping thresholds~\cite{Kosevich2008,ManevitchRomeo2015,Kovaleva2017}. Itin and Watanabe gave a separatrix-area criterion for leaving the trapped state under slow change~\cite{ItinWatanabe2007}, based on the theory of separatrix crossing~\cite{Timofeev1978,Cary1986,Neishtadt2017}. Damping and loss in related systems have been studied in several regimes~\cite{Raftery2014,Marino1999,Trimborn2008,Pigneur2018,MKS2016}. Most recently, Doucette~\cite{Doucette2026} argued that coupled pendulums and a condensate in a double well share one reduced model, and stated the threshold, the logarithmic slowing and an area rule for release in that common language.
+
+So the phenomenon is not new. This paper is a careful numerical test of it in the real pendulum, with numbers that can be checked. It has three parts:
+\begin{enumerate}
+\item the trapping threshold over a decade of coupling, compared with predictions, including a simple energy rule accurate to 0.05\% (section~\ref{sec:threshold});
+\item the slowing of the exchange near the threshold, and the reason for its rate (section~\ref{sec:slowing});
+\item release from the trap under weak damping, which shows memory (hysteresis), tested against the area criterion (section~\ref{sec:damping}).
+\end{enumerate}
+Further details are in the appendices.
+
+\section{Model and numerical method}\label{sec:model}
+Two identical pendulums (point masses $m$ on massless rods of length $L$) are joined by a linear spring of stiffness $k$ attached at distance $d$ below the pivots [figure~\ref{fig:model}(a)]. For small spring extension the equations of motion are
+\begin{equation}
+\ddot\theta_i = -\wz^2\sin\theta_i - \kappa(\theta_i-\theta_j) - \gamma\dot\theta_i, \qquad i\neq j\in\{1,2\},\label{eq:eom}
+\end{equation}
+with $\wz^2 = g/L$, $\kappa = kd^2/(mL^2)$, and a viscous damping rate $\gamma$ that is zero except in section~\ref{sec:damping}. We use $L = 1$~m and $g = 9.81$~m\,s$^{-2}$, so $\wz = 3.132$~s$^{-1}$ and $T_0 = 2.006$~s. Pendulum 1 is released from rest at $\theta_0$ and pendulum 2 from rest at $\theta = 0$.
+
+Energies per unit $mL^2$ are $E_i = \frac12\dot\theta_i^2 + \wz^2(1-\cos\theta_i)$ and $E_s = \frac12\kappa(\theta_1-\theta_2)^2$. We follow the share of energy in pendulum 2, $s_2 = E_2/(E_1+E_2+E_s)$. The maximum transfer $M(\theta_0)$ is the largest value of $s_2$ within eight linear swap times. The threshold $\theta_c$ is the smallest $\theta_0$ for which $M < 1/2$.
+
+We integrate equation~\eqref{eq:eom} with the classical fourth-order Runge--Kutta (RK4) method, written from scratch in Python/NumPy, with 400 steps per $T_0$. We check it against the exact single-pendulum period,
+\begin{equation}
+T = \frac{4}{\wz}K(k) = \frac{T_0}{\mathrm{AGM}\left(1,\cos\frac{\theta_0}{2}\right)},\qquad k = \sin\frac{\theta_0}{2},\label{eq:period}
+\end{equation}
+where $K$ is the complete elliptic integral of the first kind and AGM is Gauss's arithmetic--geometric mean~\cite{Carvalhaes2008}. The RK4 period agrees with equation~\eqref{eq:period} to about $10^{-12}$ for $\theta_0 \le 120\degr$, and halving the step cuts the error by the factor 16 expected for a fourth-order method. In the undamped coupled runs the total energy drifts by less than $10^{-8}$ over 300~s. More checks are listed in appendix~\ref{app:numerics}. All code and data are openly available (see Data availability).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_model.pdf}
+\caption{(a) Two pendulums coupled by a spring. (b) Phase plane of the averaged (cubic) dimer, equation~\eqref{eq:dimer}, at $\Lambda = 2.7$. The separatrix (red) passes through the saddle at $z = 0$, $\varphi = 0$, the in-phase state. The orbit that starts with all energy in pendulum 1 ($z = 1$, blue dashed) stays inside the upper lobe of the separatrix: the energy is trapped. Crosses mark the localized stationary states.}
+\label{fig:model}
+\end{figure}
+
+\section{Single pendulum: where the nonlinearity comes from}
+Figure~\ref{fig:single}(a) shows $T/T_0$ against amplitude. The ratio is 1.002, 1.017, 1.073, 1.180, 1.373, 2.008 and 3.901 at $10\degr$, $30\degr$, $60\degr$, $90\degr$, $120\degr$, $160\degr$ and $179\degr$. For small swings the frequency falls as $\omega \simeq \wz(1-\theta_0^2/16)$. This is a softening nonlinearity: the bigger the swing, the lower the frequency. Near $180\degr$ the orbit approaches the separatrix and the period grows without bound, as $T/T_0 \simeq (2/\pi)\ln[8/(\pi-\theta_0)]$. In the coupled problem, this amplitude-dependent frequency is what puts the two pendulums out of tune.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_single.pdf}
+\caption{Single pendulum. (a) Period against amplitude: exact AGM result, RK4, the two-term series and the near-separatrix logarithmic law. (b) RK4 period error, and the harmonic ratios $a_3/a_1$ and $a_5/a_1$ from RK4 (symbols) compared with the exact Fourier series (lines).}
+\label{fig:single}
+\end{figure}
+
+\section{The self-trapping threshold}\label{sec:threshold}
+\subsection{Small swings and the sharp transition}
+For small swings, equation~\eqref{eq:eom} ($\gamma = 0$) has two normal modes: the in-phase mode at $\omega_1 = \wz$ and the anti-phase mode at $\omega_2 = \sqrt{\wz^2+2\kappa}$. Releasing one pendulum excites both equally, and the energy moves across in $t_{\rm swap} = \pi/\Delta\omega$, with $\Delta\omega = \omega_2-\omega_1$. For $\kappa = 0.05\,\wz^2$ this gives $t_{\rm swap} = 20.55$~s. At $\theta_0 = 5\degr$ the simulation transfers 99.94\% of the energy at $t = 20.57$~s [figure~\ref{fig:exchange}(a)].
+
+At large amplitude the exchange collapses suddenly [figure~\ref{fig:exchange}(b)]. The maximum transfer is $M = 99.9\%$ at $75\degr$, but only 30.1\% at $80\degr$, 17.5\% at $90\degr$ and 6.9\% at $120\degr$. Refining gives $\theta_c = 75.8837\degr$ for $\kappa = 0.05\,\wz^2$. So the transition is a sharp cliff, not a smooth change, and any cutoff between 47\% and 99\% gives the same $\theta_c$ to within $0.1\degr$. Table~\ref{tab:threshold} lists $\theta_c$ for ten couplings, $\kappa/\wz^2 = 0.005$--$0.1$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_exchange.pdf}
+\caption{Energy exchange at $\kappa = 0.05\,\wz^2$. (a) Energy share of pendulum 2 for four release angles. (b) Maximum share reaching pendulum 2 against release angle. The transfer drops from almost complete to below one half at $\theta_c = 75.88\degr$.}
+\label{fig:exchange}
+\end{figure}
+
+\subsection{The averaged picture}\label{sec:averaged}
+For weak coupling ($\kappa \ll \wz^2$; here $\Delta\omega/\wz < 0.1$) the motion splits into a fast swing and a slow exchange. We average over the fast swing, using the action--angle variables $(I_i,\phi_i)$ of each pendulum. What is left depends only on $I_1$, $I_2$ and the phase difference $\varphi = \phi_1-\phi_2$, and the total action $N = I_1+I_2$ is conserved. To leading order the single-pendulum energy is $E(I) = \wz I - I^2/16$ (per unit $mL^2$), which gives $\omega = \partial E/\partial I = \wz(1-\theta_0^2/16)$. The spring's cross term $-\kappa\theta_1\theta_2$ averages to $-(\kappa/\wz)\sqrt{I_1I_2}\cos\varphi$. With $z = (I_1-I_2)/N$, which measures how lopsided the energy is, the slow motion is that of the nonlinear dimer
+\begin{equation}
+h = -\frac{\Lambda}{2}z^2 - \sqrt{1-z^2}\cos\varphi, \qquad \Lambda = \frac{\wz N}{8\kappa},\label{eq:dimer}
+\end{equation}
+in units of $\kappa N/(2\wz)$, with $\dot z = -(\kappa/\wz)\,\partial h/\partial\varphi$ and $\dot\varphi = (\kappa/\wz)\,\partial h/\partial z$. The parameter $\Lambda$ compares the nonlinearity with the coupling.
+
+Because the pendulum softens, the sign of the nonlinear term is opposite to the condensate case. So for $\Lambda > 1$ the saddle (the hyperbolic point) is the in-phase state $(z,\varphi) = (0,0)$, at $h = -1$, which is also the state of equal sharing. Localized stationary states sit at $z = \pm\sqrt{1-1/\Lambda^2}$ [figure~\ref{fig:model}(b)]. The orbit that starts with all energy in pendulum 1 ($z = 1$) has $h = -\Lambda/2$. It can reach equal sharing only if $-\Lambda/2 \ge -1$. So trapping sets in at $\Lambda = 2$, twice the value at which the localized states appear, as in the condensate dimer~\cite{Kenkre1986,Smerzi1997}. With $N \simeq \wz\theta_0^2/2$ this gives
+\begin{equation}
+\theta_c \simeq \sqrt{32\kappa}/\wz \simeq \sqrt{32\,\Delta\omega/\wz}.\label{eq:cubic}
+\end{equation}
+In words: the frequency drop $\wz\theta_0^2/16$ of the excited pendulum must be more than twice the mode splitting. The two forms in equation~\eqref{eq:cubic} are equal at this order. At $\kappa = 0.05\,\wz^2$ they give $72.47\degr$ and $71.61\degr$. Table~\ref{tab:threshold} uses the second form, written with the measurable splitting $\Delta\omega$.
+
+\begin{table}[t]
+\centering
+\caption{Self-trapping threshold $\theta_c$ (degrees) from RK4 simulation (400 steps per $T_0$) and from four predictions: the cubic estimate, equation~\eqref{eq:cubic}; the energy--action criterion, equation~\eqref{eq:energyaction}; the criterion of Manevitch and Romeo, equation~\eqref{eq:MR}; and the energy rule, equation~\eqref{eq:erule}. Relative deviations from the simulation are in parentheses.}
+\label{tab:threshold}
+\small
+\begin{tabular}{cccccc}
+\toprule
+$\kappa/\wz^2$ & simulation & cubic & energy--action & Manevitch--Romeo & energy rule\\
+\midrule
+0.0050 & 23.01 & 22.89 ($-0.5\%$) & 22.99 ($-0.13\%$) & 23.00 ($-0.08\%$) & 23.01 ($<0.001\%$)\\
+0.0075 & 28.25 & 28.02 ($-0.8\%$) & 28.19 ($-0.19\%$) & 28.21 ($-0.13\%$) & 28.25 ($<0.001\%$)\\
+0.0100 & 32.69 & 32.33 ($-1.1\%$) & 32.60 ($-0.26\%$) & 32.63 ($-0.17\%$) & 32.69 ($<0.001\%$)\\
+0.0150 & 40.21 & 39.55 ($-1.6\%$) & 40.05 ($-0.40\%$) & 40.10 ($-0.26\%$) & 40.21 ($<0.001\%$)\\
+0.0200 & 46.64 & 45.61 ($-2.2\%$) & 46.39 ($-0.54\%$) & 46.47 ($-0.36\%$) & 46.64 ($+0.001\%$)\\
+0.0250 & 52.38 & 50.93 ($-2.8\%$) & 52.02 ($-0.68\%$) & 52.14 ($-0.45\%$) & 52.38 ($+0.001\%$)\\
+0.0350 & 62.56 & 60.12 ($-3.9\%$) & 61.93 ($-0.99\%$) & 62.15 ($-0.66\%$) & 62.56 ($+0.002\%$)\\
+0.0500 & 75.88 & 71.61 ($-5.6\%$) & 74.74 ($-1.51\%$) & 75.13 ($-0.99\%$) & 75.89 ($+0.003\%$)\\
+0.0700 & 91.74 & 84.34 ($-8.1\%$) & 89.62 ($-2.31\%$) & 90.34 ($-1.52\%$) & 91.74 ($-0.001\%$)\\
+0.1000 & 113.81 & 100.13 ($-12.0\%$) & 109.43 ($-3.85\%$) & 110.90 ($-2.56\%$) & 113.76 ($-0.046\%$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A more accurate threshold}
+Equation~\eqref{eq:cubic} agrees with the simulations to 0.5\% at the weakest coupling. But the error grows to 5.6\% at $\kappa = 0.05\,\wz^2$ and 12\% at $\kappa = 0.1\,\wz^2$ (table~\ref{tab:threshold}), because $\theta_c$ moves to angles where the cubic approximation of $\sin\theta$ fails. Two criteria that keep more of the exact pendulum (an energy--action criterion and the published criterion of Manevitch and Romeo~\cite{ManevitchRomeo2015}) reduce the error to 3.9\% and 2.6\% at the strongest coupling. They are described in appendix~\ref{app:criteria}.
+
+A much simpler rule works far better. One point of the problem is known exactly. For in-phase motion of amplitude $a$, the difference $y = \theta_1-\theta_2$ obeys a Lam\'e equation whose instability begins at $\sin^2(a/2) = 2\kappa/\wz^2$~\cite{KimLeviZhou2021}. This is where the localized states appear, $\Lambda = 1$ in equation~\eqref{eq:dimer}, and its total energy is exactly $E = 4\wz^2\sin^2(a/2) = 8\kappa$. In the dimer, trapping from rest happens at exactly twice this value, $\Lambda = 2$~\cite{Smerzi1997}. If we label each state by its total energy, $\Lambda = E/(8\kappa)$, which is exact at $\Lambda = 1$ and correct to leading order everywhere, then trapping needs a starting energy of $16\kappa$:
+\begin{equation}
+\wz^2(1-\cos\theta_c) + \tfrac12\kappa\theta_c^2 = 16\kappa.\label{eq:erule}
+\end{equation}
+Equation~\eqref{eq:erule} has no adjustable parameter. It matches all ten simulated thresholds within 0.003\% for $\kappa \le 0.07\,\wz^2$ and within 0.05\% at $\kappa = 0.1\,\wz^2$ (table~\ref{tab:threshold}, figure~\ref{fig:threshold}). We do not have a derivation that explains this accuracy. So we treat equation~\eqref{eq:erule} as an empirical rule, not a theory. It must fail at some point: it predicts trapping from rest up to $\kappa = 0.181\,\wz^2$, while in our simulations no start from rest is trapped for $\kappa \ge 0.175\,\wz^2$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_threshold.pdf}
+\caption{(a) Threshold against coupling: simulation and the four predictions of table~\ref{tab:threshold}. (b) Relative error of each prediction. The energy rule, equation~\eqref{eq:erule}, lies within 0.003\% of the simulation up to $\kappa = 0.07\,\wz^2$.}
+\label{fig:threshold}
+\end{figure}
+
+\section{Critical slowing near the threshold}\label{sec:slowing}
+Near $\theta_c$ the slow orbit passes close to the saddle of equation~\eqref{eq:dimer}, like a ball that only just gets over a mountain pass and creeps near the top. Near the saddle, $h \simeq -1 + \frac12(1-\Lambda)z^2 + \frac12\varphi^2$, so the saddle pushes orbits away at the rate $\lambda = (\kappa/\wz)\sqrt{\Lambda-1}$, which equals $\kappa/\wz$ at threshold. An orbit whose energy differs from the separatrix by $\delta h$ spends a time $\simeq \lambda^{-1}\ln(C/|\delta h|)$ near the saddle, and $\delta h \propto |\theta_0-\theta_c|$. Below threshold the orbit goes over the pass and completes the exchange: a full passage. Above threshold it climbs towards the pass and turns back: half a passage. So the exchange time should grow as $-b\ln|\theta_0-\theta_c|$, with $b = 1/\lambda$ below and $b = 1/(2\lambda)$ above.
+
+Figure~\ref{fig:slowing}(a) confirms this over nearly three decades, $0.002\degr \le |\theta_0-\theta_c| \le 1\degr$, at $\kappa = 0.05\,\wz^2$ (15 starts on each side). To remove the fast ripple, we take the times from $s_2$ averaged over one period $T_0$. Below threshold, the time to full transfer follows $t = 35.35 - 6.009\ln|\theta_0-\theta_c|$~s (maximum residual 0.55~s). Above threshold, the time of closest approach follows $t = 17.53 - 3.030\ln|\theta_0-\theta_c|$~s (maximum residual 0.37~s). The slope ratio is 1.98, close to 2.
+
+The measured rate, $\lambda = 1/6.009 = 0.166$~s$^{-1}$, equals $1.063\,\kappa/\wz$. The averaged model predicts $\kappa/\wz$, which is 6\% too low. The reason is that at threshold the in-phase swing is large, so it is slower than $\wz$. Linearizing the full equations~\eqref{eq:eom} about this in-phase swing gives a Floquet exponent $\lambda = 1.056\,\kappa/\wz$, a slope of 6.05~s, which agrees with the measured 6.009~s to 1\% (appendix~\ref{app:rate}). So the slow rate is set by the actual swing frequency at that amplitude, not by $\wz$.
+
+Figure~\ref{fig:slowing}(b) shows a second sign of the saddle. Just above threshold, the largest share that reaches pendulum 2 tends to one half (39.8\% at $1\degr$ above $\theta_c$, 49.5\% at $0.002\degr$), because the saddle is the state of equal sharing. A divergence of the exchange period was noted for coupled chains~\cite{Kosevich2008}, and its logarithmic form is stated in Ref.~\cite{Doucette2026}. Our two-sided measurement, the $2:1$ ratio and the explained rate add quantitative checks for the pendulum.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_slowing.pdf}
+\caption{Critical slowing at $\kappa = 0.05\,\wz^2$, $\theta_c = 75.8837\degr$. (a) Exchange times against distance from threshold on both sides, with logarithmic fits; slopes 6.01~s and 3.03~s. (b) Above threshold the largest share reaching pendulum 2 tends to 50\%, the equal-sharing saddle.}
+\label{fig:slowing}
+\end{figure}
+
+\section{Release from the trap under weak damping}\label{sec:damping}
+\subsection{Memory: release well below the threshold}
+Now we switch on a small $\gamma$ in equation~\eqref{eq:eom}. A pendulum released above $\theta_c$ is first trapped and then slowly loses energy. The quality factors used, $Q = \wz/\gamma$, range from 157 to 15\,660. We define the release time as the first time $s_2 > 1/2$. At that moment we record the total action $N_r = I(E_1) + I(E_2)$, using the exact pendulum action
+\begin{equation}
+I(E) = \frac{8\wz}{\pi}\left[\mathcal{E}(k) - (1-k^2)K(k)\right], \qquad k^2 = \frac{E}{2\wz^2},\label{eq:action}
+\end{equation}
+where $\mathcal{E}$ is the complete elliptic integral of the second kind. We compare $N_r$ with the action $N_c = I(\theta_c)$ needed to trap from rest. We use action rather than energy because damping lowers it smoothly, at the rate $\gamma$, and the slow motion conserves it.
+
+Figure~\ref{fig:damping}(a) shows a typical run ($\theta_0 = 90\degr$, $\gamma = 10^{-3}$~s$^{-1}$). The energy stays mostly in pendulum 1 while $N$ falls smoothly through $N_c$. Release happens only at $t = 650$~s, when $N_r/N_c = 0.73$. This is the action of a single pendulum swinging at $63.8\degr$, well below $\theta_c = 75.9\degr$. So trapping shows hysteresis: getting into the trap needs $N > N_c$, but getting out needs $N$ to fall further, to $N_r < N_c$. For slow damping the release point hardly depends on the damping rate, but it does depend on the starting amplitude. The system remembers how it was prepared. Changing the cutoff from 50\% to 40\% or 60\% moves the release angle of this run by less than $3\degr$.
+
+\begin{table}[t]
+\centering
+\caption{Release action in the adiabatic regime ($\gamma = 2\times10^{-4}$~s$^{-1}$, $Q = 15\,660$) compared with the area criterion, equations~\eqref{eq:lobe}--\eqref{eq:release}. $\theta_{\rm eq}$ is the amplitude of a single pendulum with action $N_r$.}
+\label{tab:release}
+\small
+\begin{tabular}{ccccccc}
+\toprule
+$\kappa/\wz^2$ & $\theta_0$ & $\Lambda_0$ & $N_r/N_c$ (sim.) & area criterion & deviation & $\theta_{\rm eq}$\\
+\midrule
+0.05 & $80\degr$ & 2.20 & 0.868 & 0.852 & $+1.9\%$ & $70.2\degr$\\
+0.05 & $85\degr$ & 2.45 & 0.787 & 0.768 & $+2.6\%$ & $66.6\degr$\\
+0.05 & $90\degr$ & 2.70 & 0.735 & 0.716 & $+2.7\%$ & $64.2\degr$\\
+0.05 & $100\degr$ & 3.23 & 0.668 & 0.653 & $+2.2\%$ & $61.0\degr$\\
+0.05 & $110\degr$ & 3.76 & 0.620 & 0.618 & $+0.4\%$ & $58.6\degr$\\
+0.05 & $120\degr$ & 4.29 & 0.605 & 0.595 & $+1.7\%$ & $57.8\degr$\\
+0.02 & $51.3\degr$ & 2.40 & 0.775 & 0.780 & $-0.6\%$ & $40.9\degr$\\
+0.02 & $58.3\degr$ & 3.06 & 0.672 & 0.669 & $+0.5\%$ & $38.0\degr$\\
+0.02 & $70.0\degr$ & 4.31 & 0.585 & 0.594 & $-1.5\%$ & $35.4\degr$\\
+0.02 & $83.9\degr$ & 5.97 & 0.539 & 0.557 & $-3.2\%$ & $34.0\degr$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The separatrix-area criterion}
+Damping lowers both actions at the rate $\gamma$ (for linear damping, the cycle average gives $\dot I = -\gamma I$) without directly changing $z$ or $\varphi$. In equation~\eqref{eq:dimer} it therefore only lowers the parameter, $\Lambda(t) = \Lambda_0 e^{-\gamma t}$. When $\Lambda$ changes slowly, the area enclosed by the trapped orbit in the $(\varphi,z)$ plane stays constant: it is an adiabatic invariant~\cite{Timofeev1978,Cary1986,Neishtadt2017}. Meanwhile the trapped lobe of the separatrix shrinks. Following Itin and Watanabe~\cite{ItinWatanabe2007} (see also Ref.~\cite{Doucette2026}), the orbit escapes when the shrinking lobe's area equals the orbit's own area. For equation~\eqref{eq:dimer} both areas have closed forms. The lobe, $\{h < -1,\ z > 0\}$, has area
+\begin{equation}
+A_s(\Lambda) = 2(\alpha - \sin\alpha), \qquad \cos\alpha = \frac{2}{\Lambda} - 1,\label{eq:lobe}
+\end{equation}
+which is equivalent to Eq.~(21) of Ref.~\cite{ItinWatanabe2007}, written there for the complementary region. At the trapping threshold $A_s(2) = \pi - 2$. The orbit from rest, $\{h < -\Lambda_0/2\}$, encloses $A_0 = \pi - 2\mathcal{E}(2/\Lambda_0)$, with $\mathcal{E}$ written as a function of its modulus. Release is predicted at $\Lambda_r$ given by
+\begin{equation}
+A_s(\Lambda_r) = A_0, \qquad \frac{N_r}{N_c} = \frac{\Lambda_r}{2}.\label{eq:release}
+\end{equation}
+To test the criterion separately from the error of the cubic threshold, we set $\Lambda_0 = 2N_0/N_c$ using the simulated $N_c$.
+
+Figure~\ref{fig:damping}(b) and table~\ref{tab:release} compare the criterion with simulations for slow damping, where $\epsilon = \gamma/\Delta\omega$ is 0.0013 for $\kappa = 0.05\,\wz^2$ and 0.0032 for $\kappa = 0.02\,\wz^2$. At $\kappa = 0.05\,\wz^2$, for $\Lambda_0 = 2.2$--$4.3$, the simulated release action is 0.4--2.7\% above the prediction. At $\kappa = 0.02\,\wz^2$, for $\Lambda_0$ up to 6.0, the deviations are between $-3.2\%$ and $+0.5\%$, comparable to the run-to-run scatter of about 1.5\% expected at this $\epsilon$ (appendix~\ref{app:breakdown}). The predicted shape is reproduced: from $N_r/N_c = 0.87$ just above threshold, the release action falls towards a limit for strongly trapped starts.
+
+When the damping is faster, the release point scatters from run to run and the criterion slowly loses accuracy. At $\epsilon \approx 0.065$ it no longer describes the release [figure~\ref{fig:damping}(c,d); appendix~\ref{app:breakdown}].
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_damping.pdf}
+\caption{Weak damping, $\kappa = 0.05\,\wz^2$ unless stated. (a) Energy share of pendulum 2 (grey) and total action $N/N_c$ (blue) for $\theta_0 = 90\degr$, $\gamma = 10^{-3}$~s$^{-1}$; release (red dot) occurs well below $N_c$ (dashed line). (b) Release action against starting $\Lambda_0 = 2N_0/N_c$: area criterion (line) and simulations at $\gamma = 2\times10^{-4}$~s$^{-1}$ for two couplings. The dashed line $N = N_c$ is the trapping threshold from rest. (c) Mean and (d) standard deviation of $N_r/N_c$ minus the area criterion in 16-run ensembles, against $\epsilon = \gamma/\Delta\omega$. Open symbols: damping too fast for the criterion to apply.}
+\label{fig:damping}
+\end{figure}
+
+\section{Discussion}
+\textit{What is known and what is new.} The self-trapping mechanism and the $\Lambda = 2$ rule are classical~\cite{Eilbeck1985,Kenkre1986,Smerzi1997,Raghavan1999}. Thresholds for pendulums were derived by Manevitch and co-workers~\cite{Kosevich2008,ManevitchRomeo2015,Kovaleva2017}. The area criterion is due to Itin and Watanabe~\cite{ItinWatanabe2007}, and Doucette~\cite{Doucette2026} recently placed pendulums and condensates in one framework. Our results agree with all of these. What this work adds for the pendulum is:
+\begin{itemize}
+\item a checked threshold map over a decade of coupling, and an energy rule, equation~\eqref{eq:erule}, that matches it to 0.05\%;
+\item the logarithmic slowing on both sides, its $2:1$ slope ratio, and its rate explained to 1\%;
+\item a test of the area criterion over $\Lambda_0 = 2.2$--$6.0$, showing the hysteresis and where the criterion breaks down.
+\end{itemize}
+
+\textit{Other systems.} The phase across a Josephson junction obeys the same pendulum equation. Its softening with amplitude is the anharmonicity that makes the transmon a qubit~\cite{Koch2007}. Two coupled junctions or condensates realize the dimer of equation~\eqref{eq:dimer}, and self-trapping was seen in a Bose--Josephson junction~\cite{Albiez2005}. Our results suggest that slow loss could leave a trapped population well below the static threshold in these systems too.
+
+\textit{Use in teaching.} Every step here is within reach of an undergraduate course: the elliptic-integral period as a numerical benchmark, normal modes and beats, averaging, a phase portrait with a saddle, and adiabatic invariants. The swap times (tens of seconds) suit a tabletop experiment with video tracking, and the lower quality factors used here (a few hundred to a few thousand) are typical of real pendulums, so such an experiment could test the threshold and the hysteresis directly.
+
+\textit{Limitations.} The model uses point masses, a spring that is linear in the angle difference, and uniform viscous damping. The release cutoff $s_2 > 1/2$ is one reasonable choice among several. The area criterion is evaluated in the cubic dimer, calibrated by the simulated $N_c$. Open questions are why equation~\eqref{eq:erule} is so accurate, and what sets the size of the release scatter.
+
+\section{Conclusions}
+Two coupled pendulums are a simple, fully controllable model of self-trapping. With an RK4 solver checked against exact results, we found three things. The threshold is a sharp cliff, and a parameter-free energy rule predicts it to within 0.05\%. Near the threshold the exchange time grows logarithmically, with the $2:1$ slope ratio of a saddle and a rate set by the actual frequency of the in-phase swing. Under weak damping the energy stays trapped well below the threshold, and the release follows the separatrix-area criterion. None of these effects is new by itself. The new part is the careful, checkable numbers, the 0.05\% threshold rule, and the explanation of the slowing rate.
+
+\section*{Acknowledgments}
+Parts of this work were presented as a poster at the National Undergraduate Physics Conference (NUPC 2026), IISER Tirupati. The author thanks the Department of Applied Science, PSG College of Technology, for support. The simulation and analysis code, a reproduction script and drafts of this manuscript were prepared with the assistance of an AI model (Claude, Anthropic). The numbers in the paper can be regenerated with the public scripts (see Data availability). The author takes full responsibility for the content.
+
+\section*{Data availability}
+All code (RK4 solver, threshold search, critical-slowing analysis, reduced-model calculations, damping runs and figure scripts) and all data are available at \url{https://github.com/MaheshragvendraV/Large-Angle-Anharmonicity-and-Energy-trapping-pre-print-} (folder \texttt{preprint}). The simulated thresholds in table~\ref{tab:threshold} come from \texttt{threshold\_scan.py} and the predictions from \texttt{calc.py}. The slowing data come from \texttt{slowing\_two\_sided.py}, and the damping data from \texttt{release\_action.py}. All figures are drawn by \texttt{make\_figures.py}. The script \texttt{reproduce\_v6.py} recomputes the main numbers of every section in about one minute, and the \texttt{check\_*.py} scripts recompute the numbers in the appendices.
+
+\appendix
+\section{More numerical checks}\label{app:numerics}
+For the period test of equation~\eqref{eq:period} we use 2000 steps per period and find the RK4 period by bisection on the zero crossing. The agreement is about $10^{-12}$ for $\theta_0 \le 120\degr$ and $1.6\times10^{-10}$ at $179\degr$. For $\theta_0 \le 120\degr$, halving the step from 200 to 400 steps per period reduces the error by a factor of 16.1. The harmonic content from an FFT agrees with the exact Fourier series to a relative $4.7\times10^{-9}$; the waveform has only odd harmonics, with $a_3/a_1 = 1.5\%$ at $90\degr$. For contrast, the explicit Euler method gains 27\% energy in a time $10\,T_0$ at $\theta_0 = 90\degr$ and 1000 steps per $T_0$, while RK4 at only 100 steps per $T_0$ changes the energy by $-5\times10^{-6}$ over $100\,T_0$. At the production step (400 per $T_0$), RK4 agrees with an adaptive eighth-order integrator (DOP853, tolerance $10^{-12}$) to $2\times10^{-7}$~rad over 164~s. RK4 is not symplectic, but over our run times its drift is many orders of magnitude smaller than every effect we report. Halving the step to $T_0/800$ leaves $\theta_c$ at $\kappa = 0.05\,\wz^2$ unchanged to $10^{-4}$ degrees.
+
+\section{Two other threshold criteria}\label{app:criteria}
+\textit{Energy--action criterion.} The argument of section~\ref{sec:averaged} does not need the cubic form, only the conservation of $N$ and $h$ and the fact that the saddle is the in-phase state. We therefore give each pendulum its exact motion in the potential $V(\theta) = \wz^2(1-\cos\theta) + \frac12\kappa\theta^2$, which contains gravity and the self-part of the spring, and average only the cross term. At the in-phase saddle both pendulums carry action $N/2$, and the spring is unstretched. Setting the energy of the initial state equal to that of the saddle at the same $N$ gives
+\begin{equation}
+E_V(N) = 2E_V\!\left(\tfrac{N}{2}\right) - \kappa\langle\theta^2\rangle_{N/2},\label{eq:energyaction}
+\end{equation}
+where $E_V(I)$ and $\langle\theta^2\rangle_I$ are the exact energy and time-averaged $\theta^2$ of an oscillator in $V$ at action $I$, found by quadrature. Equation~\eqref{eq:energyaction} has no adjustable parameter and reduces to equation~\eqref{eq:cubic} at small amplitude. It is within 1\% of the simulations for $\kappa \le 0.035\,\wz^2$, and its error at the strongest coupling is 3.9\% instead of 12\%. The remaining error grows roughly linearly with $\kappa$ [figure~\ref{fig:threshold}(b)], as expected from corrections beyond first-order averaging.
+
+\textit{First-harmonic criterion.} Manevitch and Romeo~\cite{ManevitchRomeo2015} keep the full first harmonic of $\sin\theta$ (Bessel functions of the amplitude) in the averaged equations. For the linear spring of equation~\eqref{eq:eom}, averaging the spring energy over one swing gives an exchange term $\kappa A^2/(4\wz^2)$, where $A = \theta_0$ is the total amplitude, so their coupling parameter corresponds to $\kappa/(2\wz^2)$. Their condition for trapping (their Eq.~(14)) then reads
+\begin{equation}
+\frac{\kappa\theta_c^2}{4\wz^2} = 1 + J_0(\theta_c) - 2J_0\!\left(\theta_c/\sqrt2\right).\label{eq:MR}
+\end{equation}
+It improves on equation~\eqref{eq:energyaction} at every coupling, with errors from 0.08\% to 2.6\%. Kovaleva \textit{et al.}~\cite{Kovaleva2017} give a related criterion for the coupling potential $\beta[1-\cos(\theta_1-\theta_2)]$; for that different spring law it gives $71.3\degr$ at $\kappa = 0.05\,\wz^2$.
+
+\section{The saddle rate}\label{app:rate}
+The measured rate $\lambda = 1.063\,\kappa/\wz$ ($1.089\,\Delta\omega$) is 6\% above the cubic dimer value $\kappa/\wz$. Evaluating $\lambda^2 = -H_{pp}H_{qq}$ for the averaged Hamiltonian with exact pendulum motion and the full Fourier content of the cross term (canonical pair $p = (I_1-I_2)/2$, $q = \varphi$) gives $1.027\,\kappa/\wz$ at the threshold that this averaged model itself predicts ($74.74\degr$, table~\ref{tab:threshold}) and $1.057\,\kappa/\wz$ at the simulated threshold. So the averaged rate is sensitive to the amplitude at which it is evaluated. The rate can also be found without averaging, by linearizing the full equations~\eqref{eq:eom} about the saddle itself, the in-phase orbit at the threshold energy $E(\theta_c)$ ($= 16\kappa$ to 0.003\%). The difference $y = \theta_1-\theta_2$ obeys the Hill equation $\ddot y + [\wz^2\cos\theta_{\rm ip}(t) + 2\kappa]\,y = 0$, and its Floquet exponent at this energy is $\lambda = 0.1653$~s$^{-1} = 1.056\,\kappa/\wz$, a slope of 6.05~s. To leading order in $\kappa$ this is $\lambda = \kappa/\omega$, where $\omega = \pi\wz/[2K(m)]$, $m = 4\kappa/\wz^2$, is the frequency of the in-phase swing at the threshold energy (slope 6.04~s). The measured slope, 6.009~s, agrees with both to 1\%.
+
+\section{Breakdown of the area criterion}\label{app:breakdown}
+To measure how the criterion degrades, we repeated the $\kappa = 0.05\,\wz^2$ release for an ensemble of 16 initial angles in $89\degr$--$91\degr$ at seven damping rates. For each run we computed the deviation from the criterion for its own $\Lambda_0$ [figures~\ref{fig:damping}(c,d)]. For $\epsilon \le 0.033$ the standard deviation of $N_r/N_c$ is $(0.42$--$0.52)\,\epsilon\ln(1/\epsilon)$, on average $0.47\,\epsilon\ln(1/\epsilon)$. Two effects contribute at this order. The adiabatic invariant itself jumps at the separatrix crossing by an amount of order $\epsilon$ that depends logarithmically on the phase of the crossing~\cite{Timofeev1978,Cary1986,Neishtadt2017,ItinWatanabe2007}, and after the crossing the orbit lingers near the saddle for a phase-dependent time of order $\lambda^{-1}\ln(1/\epsilon)$, during which the action keeps decaying. With five points over 1.4 decades of $\epsilon$ and 16 runs per point, our data cannot distinguish $\epsilon\ln(1/\epsilon)$ from a pure power law with an exponent near 0.8. The mean deviation, in units of $N_c$, decreases from $+0.015$ at $\epsilon = 0.0013$ to $-0.083$ at $\epsilon = 0.033$, roughly as $-3\epsilon$; we attribute this mainly to the critically slowed passage near the saddle before $s_2$ reaches one half. The small positive offset in the adiabatic limit is comparable to the residual error of the cubic description. At $\epsilon \approx 0.065$ and above, the orbit no longer follows the slowly changing separatrix, and the criterion no longer describes the release.
+
+The criterion can also be used without the simulated $N_c$, if every state is labelled by its total energy, $\Lambda = E/(8\kappa)$, as in equation~\eqref{eq:erule}. For $\kappa = 0.05\,\wz^2$ and $\theta_0 = 90\degr$ it then predicts release at the energy of a single pendulum swinging at $65.1\degr$. In 16 runs with starts in $89\degr$--$91\degr$ at $Q = 6000$, the simulated value is $64.4\degr$ on average, with a scatter of $0.5\degr$. The prediction is about $0.8\degr$ too high.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

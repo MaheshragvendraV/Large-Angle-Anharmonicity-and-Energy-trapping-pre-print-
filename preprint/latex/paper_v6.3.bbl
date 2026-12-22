@@ -1,0 +1,138 @@
+\begin{thebibliography}{10}
+
+\bibitem{Baker2005}
+G.~L. Baker and J.~A. Blackburn.
+\newblock {\em The Pendulum: A Case Study in Physics}.
+\newblock Oxford University Press, Oxford, 2005.
+
+\bibitem{Lima2006}
+F.~M.~S. Lima and P.~Arun.
+\newblock An accurate formula for the period of a simple pendulum oscillating
+  beyond the small angle regime.
+\newblock {\em Am. J. Phys.}, 74:892, 2006.
+
+\bibitem{Eilbeck1985}
+J.~C. Eilbeck, P.~S. Lomdahl, and A.~C. Scott.
+\newblock The discrete self-trapping equation.
+\newblock {\em Physica D}, 16:318, 1985.
+
+\bibitem{Kenkre1986}
+V.~M. Kenkre and D.~K. Campbell.
+\newblock Self-trapping on a dimer: Time-dependent solutions of a discrete
+  nonlinear {S}chr\"odinger equation.
+\newblock {\em Phys. Rev. B}, 34:4959(R), 1986.
+
+\bibitem{Smerzi1997}
+A.~Smerzi, S.~Fantoni, S.~Giovanazzi, and S.~R. Shenoy.
+\newblock Quantum coherent atomic tunneling between two trapped
+  {B}ose--{E}instein condensates.
+\newblock {\em Phys. Rev. Lett.}, 79:4950, 1997.
+
+\bibitem{Raghavan1999}
+S.~Raghavan, A.~Smerzi, S.~Fantoni, and S.~R. Shenoy.
+\newblock Coherent oscillations between two weakly coupled {B}ose--{E}instein
+  condensates: {J}osephson effects, $\pi$ oscillations, and macroscopic quantum
+  self-trapping.
+\newblock {\em Phys. Rev. A}, 59:620, 1999.
+
+\bibitem{Albiez2005}
+M.~Albiez, R.~Gati, J.~F\"olling, S.~Hunsmann, M.~Cristiani, and M.~K.
+  Oberthaler.
+\newblock Direct observation of tunneling and nonlinear self-trapping in a
+  single bosonic {J}osephson junction.
+\newblock {\em Phys. Rev. Lett.}, 95:010402, 2005.
+
+\bibitem{Kosevich2008}
+Yu.~A. Kosevich, L.~I. Manevitch, and A.~V. Savin.
+\newblock Wandering breathers and self-trapping in weakly coupled nonlinear
+  chains: Classical counterpart of macroscopic tunneling quantum dynamics.
+\newblock {\em Phys. Rev. E}, 77:046603, 2008.
+
+\bibitem{ManevitchRomeo2015}
+L.~I. Manevitch and F.~Romeo.
+\newblock Non-stationary resonance dynamics of weakly coupled pendula.
+\newblock {\em Europhys. Lett.}, 112:30005, 2015.
+\newblock arXiv:1508.01148.
+
+\bibitem{Kovaleva2017}
+M.~A. Kovaleva, V.~V. Smirnov, and L.~I. Manevitch.
+\newblock Stationary and nonstationary dynamics of the system of two
+  harmonically coupled pendulums.
+\newblock {\em Russ. J. Nonlinear Dyn.}, 13:105, 2017.
+\newblock in Russian; doi:10.20537/nd1701007.
+
+\bibitem{ItinWatanabe2007}
+A.~P. Itin and S.~Watanabe.
+\newblock Universality in nonadiabatic behavior of classical actions in
+  nonlinear models of {B}ose--{E}instein condensates.
+\newblock {\em Phys. Rev. E}, 76:026218, 2007.
+
+\bibitem{Timofeev1978}
+A.~V. Timofeev.
+\newblock On the constancy of an adiabatic invariant when the nature of the
+  motion changes.
+\newblock {\em Sov. Phys. JETP}, 48:656, 1978.
+
+\bibitem{Cary1986}
+J.~R. Cary, D.~F. Escande, and J.~L. Tennyson.
+\newblock Adiabatic-invariant change due to separatrix crossing.
+\newblock {\em Phys. Rev. A}, 34:4256, 1986.
+
+\bibitem{Neishtadt2017}
+A.~Neishtadt.
+\newblock Averaging method for systems with separatrix crossing.
+\newblock {\em Nonlinearity}, 30:2871, 2017.
+
+\bibitem{Raftery2014}
+J.~Raftery, D.~Sadri, S.~Schmidt, H.~E. T\"ureci, and A.~A. Houck.
+\newblock Observation of a dissipation-induced classical to quantum transition.
+\newblock {\em Phys. Rev. X}, 4:031043, 2014.
+
+\bibitem{Marino1999}
+I.~Marino, S.~Raghavan, S.~Fantoni, S.~R. Shenoy, and A.~Smerzi.
+\newblock Bose-condensate tunneling dynamics: Momentum-shortened pendulum with
+  damping.
+\newblock {\em Phys. Rev. A}, 60:487, 1999.
+
+\bibitem{Trimborn2008}
+F.~Trimborn, D.~Witthaut, and S.~Wimberger.
+\newblock Mean-field dynamics of a two-mode {B}ose--{E}instein condensate
+  subject to noise and dissipation.
+\newblock {\em J. Phys. B}, 41:171001, 2008.
+
+\bibitem{Pigneur2018}
+M.~Pigneur and J.~Schmiedmayer.
+\newblock Analytical pendulum model for a bosonic {J}osephson junction.
+\newblock {\em Phys. Rev. A}, 98:063632, 2018.
+
+\bibitem{MKS2016}
+L.~I. Manevitch, A.~Kovaleva, and Y.~Starosvetsky.
+\newblock Limiting phase trajectories: a new paradigm for the study of highly
+  non-stationary processes in nonlinear physics, 2016.
+\newblock arXiv:1605.09264.
+
+\bibitem{Doucette2026}
+D.~Doucette.
+\newblock Two pendulums and a condensate, 2026.
+\newblock preprint, Zenodo, doi:10.5281/zenodo.24071554.
+
+\bibitem{Carvalhaes2008}
+C.~G. Carvalhaes and P.~Suppes.
+\newblock Approximations for the period of the simple pendulum based on the
+  arithmetic-geometric mean.
+\newblock {\em Am. J. Phys.}, 76:1150, 2008.
+
+\bibitem{KimLeviZhou2021}
+K.~Y. Kim, M.~Levi, and J.~Zhou.
+\newblock Spectral asymptotics and {L}am\'e spectrum for coupled particles in
+  periodic potentials.
+\newblock {\em J. Dyn. Differ. Equ.}, 35:3545, 2023.
+\newblock doi:10.1007/s10884-021-10108-z; arXiv:2105.07577.
+
+\bibitem{Koch2007}
+J.~Koch, T.~M. Yu, J.~Gambetta, A.~A. Houck, D.~I. Schuster, J.~Majer,
+  A.~Blais, M.~H. Devoret, S.~M. Girvin, and R.~J. Schoelkopf.
+\newblock Charge-insensitive qubit design derived from the {C}ooper pair box.
+\newblock {\em Phys. Rev. A}, 76:042319, 2007.
+
+\end{thebibliography}

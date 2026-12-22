@@ -5,7 +5,7 @@ Poster presented at **NUPC 2026, IISER Tirupati** (9–11 Dec 2026).
  **Poster (A0 PDF):** [`poster/Pendulum_Poster_NUPC_A0.pdf`](poster/Pendulum_Poster_NUPC_A0.pdf)
  **Simulation code:** [pendulum-anharmonicity_updated](https://github.com/MaheshragvendraV/pendulum-anharmonicity_updated)
 
-> A preprint that extends this work is in progress: **Energy self-trapping in two coupled pendulums: threshold, critical slowing, and hysteretic release under weak damping** (draft v5, Dec 2026). PDF: [`preprint/Energy_self-trapping_preprint_v5.pdf`](preprint/Energy_self-trapping_preprint_v5.pdf). All its results are in the [Preprint results](#preprint-results) section below.
+> A preprint that extends this work is in progress: **Energy self-trapping in two coupled pendulums: threshold, critical slowing, and hysteretic release under weak damping** (draft v6.3, Dec 2026). PDF: [`preprint/Energy_self-trapping_preprint_v6.3.pdf`](preprint/Energy_self-trapping_preprint_v6.3.pdf). All its results are in the [Preprint results](#preprint-results) section below.
 
 ## In short
 
@@ -27,9 +27,10 @@ This switch from sharing energy to trapping it is called energy localization. It
 |---|---|
 | `poster/` | NUPC 2026 A0 poster (PDF) |
 | `poster-code/` | Poster simulation code (`simulate.py`, `plots.py`), data CSVs and figures |
-| `preprint/Energy_self-trapping_preprint_v5.pdf` | Preprint draft v5 (current) |
+| `preprint/Energy_self-trapping_preprint_v6.3.pdf` | Preprint draft v6.3 (current) |
+| `preprint/Energy_self-trapping_preprint_v5.pdf` | Preprint draft v5 (older) |
 | `preprint/Energy_self-trapping_preprint_v4.pdf` | Preprint draft v4 (older) |
-| `preprint/code/` | All preprint scripts: RK4 model, threshold search, critical slowing, memory gap, trapped orbit, adiabatic breakdown, release formula, offset theory, `calc.py`, `fig4.py`, `slowing_two_sided.py`, `release_action.py`, `figs_5_6.py`, `run_all.py` |
+| `preprint/code/` | All preprint scripts: RK4 model, threshold search, critical slowing, memory gap, trapped orbit, adiabatic breakdown, release formula, offset theory, `calc.py`, `fig4.py`, `slowing_two_sided.py`, `release_action.py`, `figs_5_6.py`, `run_all.py`. New in v6.3: `threshold_scan.py`, `make_figures.py`, `reproduce_v6.py`, `check_*.py` |
 | `preprint/data/` | Every data file behind the preprint numbers (CSVs and summaries) |
 | `preprint/figures/` | All preprint figures (main + supplementary) |
 | `preprint/latex/` | LaTeX source, bibliography and figure PDFs |
@@ -45,10 +46,12 @@ python simulate.py && python plots.py
 # preprint results
 cd ../preprint/code && pip install -r requirements.txt
 python run_all.py          # writes ../data and ../figures
-python calc.py; python fig4.py
-python slowing_two_sided.py      # Fig. 5, Section 5 (~1 s)
+python calc.py                   # Table 1, predictions
+python threshold_scan.py         # Table 1, simulated thresholds (a few min)
+python slowing_two_sided.py      # Fig. 5, Section 5
 python release_action.py         # Table 2, Fig. 6(c,d) (~5 min)
-python figs_5_6.py               # Figs. 5 and 6 -> ../latex
+python make_figures.py           # all six figures -> ../figures (~30 s)
+python reproduce_v6.py           # main numbers of every section (~1 min)
 ```
 
 ## Full results (all numbers on the poster)
@@ -122,17 +125,17 @@ Threshold θc = the starting angle at which the largest share of energy ever rea
 
 **Known vs new.** Self-trapping in coupled pendulums (Kenkre & Campbell 1986; Manevitch & Romeo 2015, arXiv:1508.01148), threshold formulas (Manevitch & Romeo; Kovaleva et al. 2017), the separatrix-area criterion for leaving the trap (Itin & Watanabe 2007), and the log slowing and damped release in one framework (Doucette 2026) are known. The preprint adds careful, checkable numbers: a threshold rule accurate to 0.05%, the measured slowing rate explained to 1% by a Floquet exponent, and a quantitative test of the area criterion and its breakdown.
 
-From the preprint draft v5 (Dec 2026, not yet on arXiv). Model: θ̈ᵢ = −ω₀² sin θᵢ − κ(θᵢ − θⱼ) − γθ̇ᵢ, with L = 1 m, g = 9.81 m/s², ω₀ = 3.132 s⁻¹, T₀ = 2.006 s. Pendulum 1 starts from rest at θ₀, pendulum 2 at rest at 0.
+From the preprint draft v6.3 (Dec 2026, not yet on arXiv). Model: θ̈ᵢ = −ω₀² sin θᵢ − κ(θᵢ − θⱼ) − γθ̇ᵢ, with L = 1 m, g = 9.81 m/s², ω₀ = 3.132 s⁻¹, T₀ = 2.006 s. Pendulum 1 starts from rest at θ₀, pendulum 2 at rest at 0.
 
 ### A. Solver validation
 
 | Check | Result |
 |---|---|
 | RK4 period vs exact AGM period (2000 steps/period) | ~10⁻¹² for θ₀ ≤ 120°, 1.6 × 10⁻¹⁰ at 179° |
-| Error drop when step is halved | 16.1–16.4× (fourth order) |
+| Error drop when step is halved | 16.1× (200 to 400 steps per period, up to 120°; fourth order) |
 | FFT harmonics vs exact Fourier series | relative 4.7 × 10⁻⁹ |
-| Euler, 90°, 1000 steps/T₀ | +27% energy in 10 periods |
-| RK4, 100 steps/T₀ | −5 × 10⁻⁶ energy over 100 periods |
+| Euler, 90°, 1000 steps/T₀ | +27% energy in 10 T₀ |
+| RK4, 100 steps/T₀ | −5 × 10⁻⁶ energy over 100 T₀ |
 | Coupled runs, production step (T₀/400) | energy drift < 10⁻⁸ over 300 s |
 | RK4 vs DOP853 (tol 10⁻¹²) | agree to 2 × 10⁻⁷ rad over 164 s |
 | Halving step to T₀/800 | θc unchanged to 10⁻⁴ degrees |
@@ -147,14 +150,14 @@ From the preprint draft v5 (Dec 2026, not yet on arXiv). Model: θ̈ᵢ = −ω�
 
 - Linear swap time t_swap = π/Δω = **20.55 s**; at 5° the simulation transfers **99.94%** at **20.57 s**.
 - Maximum transfer M: **99.9%** at 75°, **30.1%** at 80°, **17.5%** at 90°, **6.9%** at 120°.
-- **θc = 75.8837°**. Any cutoff between 47% and 99% gives the same θc to within 1°.
+- **θc = 75.8837°**. Any cutoff between 47% and 99% gives the same θc to within 0.1°.
 - Cubic estimate θc ≃ √(32κ)/ω₀-type forms give 72.47° and 71.61°.
 
 ### D. Threshold vs coupling: four predictions
 
-| κ/ω₀² | simulation | cubic, Eq. 4 | energy–action, Eq. 5 | Manevitch–Romeo, Eq. 6 | energy rule, Eq. 7 |
+| κ/ω₀² | simulation | cubic, Eq. 4 | energy–action, Eq. 9 | Manevitch–Romeo, Eq. 10 | energy rule, Eq. 5 |
 |---|---|---|---|---|---|
-| 0.0050 | 23.01° | 22.89 (−0.5%) | 22.99 (−0.13%) | 23.00 (−0.09%) | 23.01 (< 0.001%) |
+| 0.0050 | 23.01° | 22.89 (−0.5%) | 22.99 (−0.13%) | 23.00 (−0.08%) | 23.01 (< 0.001%) |
 | 0.0075 | 28.25° | 28.02 (−0.8%) | 28.19 (−0.19%) | 28.21 (−0.13%) | 28.25 (< 0.001%) |
 | 0.0100 | 32.69° | 32.33 (−1.1%) | 32.60 (−0.26%) | 32.63 (−0.17%) | 32.69 (< 0.001%) |
 | 0.0150 | 40.21° | 39.55 (−1.6%) | 40.05 (−0.40%) | 40.10 (−0.26%) | 40.21 (< 0.001%) |
@@ -180,7 +183,7 @@ Over 0.002° ≤ |θ₀ − θc| ≤ 1° (15 starts per side, times from s₂ av
 | Above θc (time of closest approach) | t = 17.53 − 3.030 ln|θ₀ − θc| s | 0.37 s |
 
 - Slope ratio **1.98** (saddle prediction: 2).
-- Measured saddle rate λ = 1/6.009 = **0.166 s⁻¹ = 1.063 κ/ω₀** (1.089 Δω). Cubic dimer: κ/ω₀ (6% low). Averaged Hamiltonian with exact pendulum motion: 1.027 κ/ω₀ (4% low).
+- Measured saddle rate λ = 1/6.009 = **0.166 s⁻¹ = 1.063 κ/ω₀** (1.089 Δω). Cubic dimer: κ/ω₀ (6% low). Averaged Hamiltonian with exact pendulum motion: 1.027 κ/ω₀ at its own threshold (74.74°), 1.057 κ/ω₀ at the simulated threshold.
 - **Floquet exponent** of the in-phase orbit at threshold energy: λ = 0.1653 s⁻¹ = 1.056 κ/ω₀ (slope 6.05 s); leading-order λ = κ/ω gives slope 6.04 s. Both within 1% of the measured 6.009 s.
 - Just above θc the max share tends to 50%: 39.8% at 1° above, 49.5% at 0.002° above.
 
@@ -188,7 +191,7 @@ Over 0.002° ≤ |θ₀ − θc| ≤ 1° (15 starts per side, times from s₂ av
 
 - Quality factors Q = ω₀/γ from 157 to 15 660.
 - Example (θ₀ = 90°, γ = 10⁻³ s⁻¹): release at **t = 650 s**, N_r/N_c = **0.73**, equivalent to a single pendulum at **63.8°**, well below θc = 75.9°. With 40% / 50% / 60% cutoffs the energy-equivalent release angle is 66.8° / 64.5° / 64.1°.
-- Trapped energy is released only after the total action falls to **55–87%** of the action needed to trap from rest.
+- Trapped energy is released only after the total action falls to **54–87%** of the action needed to trap from rest.
 
 Release action in the adiabatic regime (γ = 2 × 10⁻⁴ s⁻¹, Q = 15 660) vs the closed-form separatrix-area criterion (`release_action.py`):
 
@@ -205,8 +208,8 @@ Release action in the adiabatic regime (γ = 2 × 10⁻⁴ s⁻¹, Q = 15 660) v
 | 0.02 | 70.0° | 4.31 | 0.585 | 0.594 | −1.5% | 35.4° |
 | 0.02 | 83.9° | 5.97 | 0.539 | 0.557 | −3.2% | 34.0° |
 
-- In the adiabatic limit (ε = γ/Δω ≈ 10⁻³) release follows the Itin–Watanabe area criterion within **3%** up to Λ₀ ≈ 4.3 (κ = 0.05 ω₀²) and within **3.5%** up to Λ₀ = 6.0 (κ = 0.02 ω₀²). Uncalibrated area-rule error ≈ 0.8°.
-- Release scatter (16-run ensembles): standard deviation consistent with **0.45 ε ln(1/ε)** (a power law near ε^0.8 can't be excluded). Mean deviation goes from **+0.014** (ε = 0.0013) to **−0.083** (ε = 0.033), roughly −3ε.
+- In the adiabatic limit (ε = γ/Δω ≈ 10⁻³) release follows the Itin–Watanabe area criterion within **3%** up to Λ₀ ≈ 4.3 (κ = 0.05 ω₀²) and within **3.5%** up to Λ₀ = 6.0 (κ = 0.02 ω₀²). Without the simulated N_c (energy label, Q = 6000, 90° start) it predicts 65.1°; 16 runs give 64.4° on average, so it is about 0.8° too high.
+- Release scatter (16-run ensembles): standard deviation about **0.47 ε ln(1/ε)** (range 0.42–0.52) (a power law near ε^0.8 can't be excluded). Mean deviation goes from **+0.015** (ε = 0.0013) to **−0.083** (ε = 0.033), roughly −3ε.
 - Scaling holds up to ε ≈ 0.033; at **ε ≈ 0.065** and above the area criterion no longer describes the release.
 
 ## Poster limitations
