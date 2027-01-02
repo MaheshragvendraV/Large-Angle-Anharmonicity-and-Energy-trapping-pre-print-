@@ -2,8 +2,8 @@
 
 Code, data and paper for my pendulum project.
 
-Paper (preprint, Dec 2026): *Energy self-trapping in two coupled pendulums: threshold, critical slowing, and hysteretic release under weak damping*
-DOI: [10.5281/zenodo.25766077](https://doi.org/10.5281/zenodo.25766077) · PDF: [`preprint/Energy_self-trapping_preprint_v6.3.pdf`](preprint/Energy_self-trapping_preprint_v6.3.pdf)
+Paper (preprint, version 2, Jan 2027): *Energy self-trapping in two coupled pendulums: threshold, critical slowing, and hysteretic release under weak damping*
+DOI: [10.5281/zenodo.25766076](https://doi.org/10.5281/zenodo.25766076) · PDF: [`preprint/Energy_self-trapping_preprint_v2.pdf`](preprint/Energy_self-trapping_preprint_v2.pdf)
 
 The first part of this work was a poster at NUPC 2026, IISER Tirupati (9–11 Dec 2026): [`poster/Pendulum_Poster_NUPC_A0.pdf`](poster/Pendulum_Poster_NUPC_A0.pdf)
 
@@ -11,7 +11,7 @@ The first part of this work was a poster at NUPC 2026, IISER Tirupati (9–11 De
 
 Take two identical pendulums and join them with a weak spring. Pull one back a little and let go, and the energy slowly moves to the other one, then comes back, over and over.
 
-Pull it back far enough, though, and the energy stays stuck in the first pendulum. A big swing is slower than a small one, so the two pendulums go out of tune and the energy can't get across. This is called self-trapping. It's already known (it shows up in molecules and in Bose–Einstein condensates too), so what I did was check it carefully in the real pendulum equation with a solver I wrote and tested myself.
+Pull it back far enough, though, and the energy stays stuck in the first pendulum. A big swing is slower than a small one, so the two pendulums go out of tune and the energy can't get across. This is called self-trapping. It's already known (it shows up in molecules and in Bose–Einstein condensates too), so what I did was check it carefully in the real pendulum equation with a solver tested against exact results.
 
 What I found:
 
@@ -41,7 +41,7 @@ The full table, with two more predictions, is Table 1 in the paper. Every number
 
 It's a fourth-order Runge–Kutta solver in Python/NumPy, written from scratch.
 
-- The single-pendulum period matches the exact elliptic-integral (AGM) result to about 10⁻¹² up to 120°.
+- The single-pendulum period matches the exact elliptic-integral (AGM) result to about 10⁻¹² up to 120° with 2000 steps per period, and to better than 10⁻⁹ at the 400 steps per T₀ used for the results.
 - Halving the step cuts the error by 16, which is what a fourth-order method should do.
 - Energy in the coupled runs drifts by less than 10⁻⁸ over 300 s.
 - It agrees with SciPy's DOP853 to 2 × 10⁻⁷ rad.
@@ -64,7 +64,7 @@ python release_action.py    # Table 2 (~5 min)
 
 ## Folders
 
-- `preprint/` has the paper PDF, LaTeX source (`latex/`), code (`code/`), data (`data/`) and figures (`figures/`). Older drafts v4 and v5 are kept for reference.
+- `preprint/` has the paper PDF, LaTeX source (`latex/`), code (`code/`), data (`data/`) and figures (`figures/`).
 - `poster/` has the NUPC poster.
 - `poster-code/` has the simpler code and data behind the poster.
 - `figures/` has the pictures used in this README.
@@ -75,7 +75,7 @@ No air drag except in the damping runs, an ideal point-mass pendulum, and a line
 
 ## How to cite
 
-Maheshragavendra V, *Energy self-trapping in two coupled pendulums: threshold, critical slowing, and hysteretic release under weak damping*, preprint (2026). doi:10.5281/zenodo.25766077
+Maheshragavendra V, *Energy self-trapping in two coupled pendulums: threshold, critical slowing, and hysteretic release under weak damping*, preprint, version 2 (2027). doi:10.5281/zenodo.25766076
 
 ---
 
